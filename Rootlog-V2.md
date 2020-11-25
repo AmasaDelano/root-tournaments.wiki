@@ -15,9 +15,9 @@ To achieve this, Rootlog eschews recording the names of each faction-specific ac
 # General Syntax
 
 ## Brackets
-`{X}`=optional
-`(X)`=required, but variable
-`X`=constant (i.e. no brackets, an actual "X")
+* `{X}`=optional
+* `(X)`=required, but variable
+* `X`=constant (i.e. no brackets, an actual "X")
 
 ## Separating Actions and Turns
 * In the syntax that follows, "current player" means the player who's currently taking their turn.
