@@ -21,7 +21,8 @@ To achieve this, Rootlog eschews recording the names of each faction-specific ac
 
 ## Separating Actions and Turns
 * In the syntax that follows, "current player" means the player who's currently taking their turn.
-* `;` separates actions recorded within the same turn. Use a line break between each Faction's turn.
+* `;` separates actions recorded within the same turn.
+* Use a line break between each Faction's turn.
 
 ### Start Turn
 `//(Faction):`
