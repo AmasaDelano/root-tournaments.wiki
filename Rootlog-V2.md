@@ -31,26 +31,26 @@ To achieve this, Rootlog eschews recording the names of each faction-specific ac
 `//`
 
 ## Suits
-`B`=Bird
-`F`=Fox
-`M`=Mouse
-`R`=Rabbit
+* `B`=Bird
+* `F`=Fox
+* `M`=Mouse
+* `R`=Rabbit
 
 ## Factions
-`C`=Marquise de Cat
-`E`=Eyrie Dynasties
-`W`=Woodland Alliance
-`V`=Vagabond
-`L`=Lizard Cult
-`O`=Riverfolk Company
-`D`=Underground Duchy
-`P`=Corvid Conspiracy
+* `C`=Marquise de Cat
+* `E`=Eyrie Dynasties
+* `W`=Woodland Alliance
+* `V`=Vagabond
+* `L`=Lizard Cult
+* `O`=Riverfolk Company
+* `D`=Underground Duchy
+* `P`=Corvid Conspiracy
 
 ## Piece Types
-`w`=warrior
-`p`=pawn
-`b`=building
-`t`=token
+* `w`=warrior
+* `p`=pawn
+* `b`=building
+* `t`=token
 
 ## Pieces
 `{Faction}(Piece Type){_(letter)}`
@@ -93,13 +93,13 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 `//C:t->3+2+11;w->2+6+9+10;t3+t2+t11->;b_s->7;#->C//`
 
 ## Items
-`s` = sword
-`b` = bag
-`c` = coin
-`x` = crossbow ("xbow")
-`h` = hammer
-`t` = tea
-`f` = boot (for "foot")
+* `s` = sword
+* `b` = bag
+* `c` = coin
+* `x` = crossbow ("xbow")
+* `h` = hammer
+* `t` = tea
+* `f` = boot (for "foot")
 
 ## Craft
 `Z(Item)`
