@@ -278,7 +278,8 @@ Example: `#duchessofmud->$`
 Success or failure of the guess is conveyed by the actions that follow (give card or remove token).
 
 ### Flip Plot
-`t(Clearing)^`
+`t(Clearing)^(Plot Token)`
+* `Plot Token` = The token the plot is revealed to be.
 
 ### Trick
 `t(Clearing)<->t(Clearing)`
