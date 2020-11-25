@@ -1,4 +1,4 @@
-#About
+# About
 
 This is a WIP. Questions and Feedback are greatly appreciated.
 
@@ -12,30 +12,30 @@ This system is designed to record turn actions in a concise manner that can be q
 
 To achieve this, Rootlog eschews recording the names of each faction-specific action, and instead records the movement of game pieces incurred by those actions; this means that readers must employ a modicum of intuition to understand the choices made during each turn.
 
-#General Syntax
+# General Syntax
 
-##Brackets
+## Brackets
 `{X}`=optional
 `(X)`=required, but variable
 `X`=constant (i.e. no brackets, an actual "X")
 
-##Separating Actions and Turns
+## Separating Actions and Turns
 * In the syntax that follows, "current player" means the player who's currently taking their turn.
 * `;` separates actions recorded within the same turn. Use a line break between each Faction's turn.
 
-Start Turn:
+### Start Turn
 `//(Faction):`
 
-End Turn:
+### End Turn
 `//`
 
-##Suits
+## Suits
 `B`=Bird
 `F`=Fox
 `M`=Mouse
 `R`=Rabbit
 
-##Factions
+## Factions
 `C`=Marquise de Cat
 `E`=Eyrie Dynasties
 `W`=Woodland Alliance
@@ -45,53 +45,53 @@ End Turn:
 `D`=Underground Duchy
 `P`=Corvid Conspiracy
 
-##Piece Types
+## Piece Types
 `w`=warrior
 `p`=pawn
 `b`=building
 `t`=token
 
-##Pieces
+## Pieces
 `{Faction}(Piece Type){_(letter)}`
 * `Faction` = If omitted, it's the current player's faction.
 * `letter` = Specifies a certain piece of that type. For example, for the Marquise, `b_s` would be a Sawmill.
 
-##Cards
+## Cards
 `{Suit}#`
 * `Suit` = Suit of the card. If empty, it's either any suit or unknown.
 
-##Clearings
+## Clearings
 (Number)
 * `Number` = 1-12, according to the Law of Rootbotics map diagrams.
 
-##Faction Boards
+## Faction Boards
 `{Faction}$`
 * `Faction` = If omitted, it's the current player's faction.
 
-##Player Hands
+## Player Hands
 `(Faction)`
 
-##Locations
+## Locations
 For reference in other syntax. Includes Clearings, Faction Boards, and Player Hands.
 
-##Battles
+## Battles
 `{Attacking Faction}X(Defending Faction)(Clearing){(Suit)A}{(Suit)A}`
 * `Attacking Faction` = If omitted, it's the current player's faction.
 * `(Suit)A` = An ambush card. First one is defender's, second one is attacker's.
 
-##Move
+## Move
 `{Number}(Piece or Card){Where it is}=>{Destination}`
 * `Number` = How many of the Piece or Card are involved. If omitted, it's one.
 * `Where it is` = The Location where the Pieces or Cards are. If omitted, it's the draw pile for a Card or the supply for a Piece.
 * `Destination` = The Location where they will be moved to. If omitted, it's the discard pile for a Card or the supply for a Piece.
 
-###Convenient addition to "Move": Multiple Pieces, Cards, or Clearings
+### Convenient addition to "Move": Multiple Pieces, Cards, or Clearings
 Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate sequential movement, for instance, with the Marquise's Recruit or Gather Wood actions. If Clearings are combined, that means that the shown number of Pieces went to *each* Clearing.
 
 **Example:**
 `//C:t->3+2+11;w->2+6+9+10;t3+t2+t11->;b_s->7;#->C//`
 
-##Items
+## Items
 `s` = sword
 `b` = bag
 `c` = coin
@@ -100,29 +100,29 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 `t` = tea
 `f` = boot (for "foot")
 
-##Craft
+## Craft
 `Z(Item)`
 `Z(card name or abbreviation, all lowercase)`
 
-##Score Points
+## Score Points
 `{Faction}++{Number}`
 * `Faction` = If omitted, it's the current player's faction.
 * `Number` = Number of points to score. If omitted, it's one.
 
-##Lose Points
+## Lose Points
 `{Faction}--{Number}`
 * `Faction` = If omitted, it's the current player's faction.
 * `Number` = Number of points to lose. If empty, it's one.
 
-##Game Setup
+## Game Setup
 `(Map name), (Deck name)`
 `(Suit)1, (Suit)2... (Suit)12` *This records the clearing suits. Not necessary on the Fall map.*
 
 *Record faction setup using the regular notation. Each faction takes a "Setup" turn, in the notation, so the first turn can always be read as the setup.*
 
-#Special Faction Syntax
+# Special Faction Syntax
 
-##Marquise de Cat
+## Marquise de Cat
 
 * `b_s` = Sawmill
 * `b_w` = Workshop
@@ -132,17 +132,17 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 * `t` = Wood
 
 
-##Riverfolk Company
+## Riverfolk Company
 
 * `t_f` = Fox trade post
 * `t_r` = Rabbit trade post
 * `t_m` = Mouse trade post
 
-###Price Type
+### Price Type
 * `h` = Hand card
 * `r` = Riverboats
 * `m` = Mercenaries
 
-###Set Prices
+### Set Prices
 `${_(Price Type)}->(New Price)`
 * `_(Price Type)` = If omitted, all prices are set to the new price.
