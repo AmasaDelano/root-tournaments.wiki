@@ -171,7 +171,7 @@ This is a Location.
 * `Decree Column` = The column cards are being added to or removed from.
 
 #### Discarding the Decree (including Viziers)
-`$_#->`
+`#$_->`
 
 ### Leaders
 * `A` = Charismatic
