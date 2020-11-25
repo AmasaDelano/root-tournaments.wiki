@@ -18,7 +18,7 @@ To handle different factions having very different moves and abilities, Rootlog 
 # Improvement Space
 
 * There's still no system in place for naming specific cards. Non-item cards must be written out when you want to specify them, all lower case with no spaces.
-* There's no system for tracking Draft system (if any).
+* Not all Draft systems may be included by this notation.
 
 # General Syntax
 
