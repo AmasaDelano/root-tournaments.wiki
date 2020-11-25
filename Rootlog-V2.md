@@ -1,3 +1,5 @@
+ROOTLOG V2
+
 # About
 
 This is a WIP. Questions and Feedback are greatly appreciated.
@@ -11,6 +13,11 @@ The following introduction (from Rootlog link above) applies to Rootlog V2 as we
 This system is designed to record turn actions in a concise manner that can be quickly recorded by hand, and is inspired in part by algebraic notation in Chess. Rootlog aims to remain somewhat human-readable while trying to minimize the complexity of automated parsing in the future.
 
 To achieve this, Rootlog eschews recording the names of each faction-specific action, and instead records the movement of game pieces incurred by those actions; this means that readers must employ a modicum of intuition to understand the choices made during each turn.
+
+# Improvement Space
+
+* There's still no system in place for naming specific cards. Non-item cards must be written out when you want to specify them, all lower case with no spaces.
+* There's no system for tracking Draft system (if any).
 
 # General Syntax
 
@@ -58,8 +65,9 @@ To achieve this, Rootlog eschews recording the names of each faction-specific ac
 * `letter` = Specifies a certain piece of that type. For example, for the Marquise, `b_s` would be a Sawmill.
 
 ## Cards
-`{Suit}#`
+`{Suit}#{Card Name}`
 * `Suit` = Suit of the card. If empty, it's either any suit or unknown.
+* `Card Name` = The name of the card, all lower case with no spaces. If omitted, it's assumed it doesn't matter.
 
 ## Clearings
 `(Number)`
@@ -73,7 +81,7 @@ To achieve this, Rootlog eschews recording the names of each faction-specific ac
 `(Faction)`
 
 ## Locations
-A term for reference in other syntax. Includes Clearings, Faction Boards, and Player Hands.
+A term for reference in other syntax. Includes Clearings, Faction Boards, Player Hands, and other locations named under Special Faction Syntax.
 
 ## Battles
 `{Attacker Faction}X(Defender Faction)(Clearing){(Suit)A}{(Suit)A}`
@@ -86,11 +94,18 @@ A term for reference in other syntax. Includes Clearings, Faction Boards, and Pl
 * `Where it is` = The Location where the Pieces or Cards are. If omitted, it's the draw pile for a Card or the supply for a Piece.
 * `Destination` = The Location where they will be moved to. If omitted, it's the discard pile for a Card or the supply for a Piece.
 
-### Convenient addition to "Move": Multiple Pieces, Cards, or Clearings
-Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate sequential movement, for instance, with the Marquise's Recruit or Gather Wood actions. If Clearings are combined, that means that the shown number of Pieces went to *each* Clearing.
+### Convenient addition to "Move": Combining Multiple Pieces, Cards, or Clearings
+Combine Pieces, Cards, Items, or Clearings with + to show simultaneous or immediate sequential movement, for instance, with the Marquise's Recruit or Gather Wood actions. If Clearings are combined, that means that the shown number of Pieces went to *each* Clearing.
 
-**Example:**
+**Combining Example:**
 `//C:t->3+2+11;w->2+6+9+10;t3+t2+t11->;b_s->7;#->C//`
+
+## Revealing
+`{Number}{Card}{Faction}^{Target Faction}`
+* `Number` = How many cards are revealed. If omitted, it's one.
+* `Card` = The card(s) being revealed. If omitted, it's their whole hand.
+* `Faction` = The faction revealing the card(s). If omitted, it's the current player's faction.
+* `Target Faction` = The faction the card is revealed to. If omitted, it's the entire table.
 
 ## Items
 * `s` = sword
@@ -99,7 +114,12 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 * `x` = crossbow ("xbow")
 * `h` = hammer
 * `t` = tea
+* `r` = to"r"ch 
 * `f` = boot (for "foot")
+
+### Item States
+* `u` = Face-up
+* `e` = Exhausted (or face-down)
 
 ## Craft
 `Z(Item)`  
@@ -114,6 +134,7 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 ## Game Setup
 `(Map name), (Deck name)`  
 `(Suit)1, (Suit)2... (Suit)12` *This records the clearing suits. Not necessary on the Fall map.*
+`(Player Name): (Faction)` *Repeat this line once for each player.*
 * `Map name` = `Fall`, `Winter`, `Lake`, or `Mountain`
 * `Deck name` = `Standard` or `E&P`
 
@@ -129,6 +150,69 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 * `t_k` = Keep
 * `t` = Wood
 
+## Eyrie Dynasties
+
+### Decree Columns
+* `r` = Recruit
+* `m` = Move
+* `x` = Battle
+* `b` = Build
+
+### Decree
+This counts as a Location.  
+`$_(Decree Column)`
+* `Decree Column` = The column cards are being added to or removed from.
+
+### Leaders
+* `A` = Charismatic
+* `B` = Builder
+* `C` = Commander
+* `D` = Despot
+
+### Leader Cards
+`#(Leader)`
+
+### Change of Leadership
+`(Old Leader Card)->(New Leader Card)`
+
+## Woodland Alliance
+* `b_f` = Fox base
+* `b_r` = Rabbit base
+* `b_m` = Mouse base
+
+## Vagabond
+
+### Board Areas
+* `s` = Satchel (undamaged)
+* `d` = Damaged
+* `t` = Track (appropriate to the Item)
+
+### Item Locations
+These are Locations.
+`(Faction Board){Board Area}{Item State}`
+* `Board Area` = If omitted, the item stays in the same area it was.
+* `Item State` = The state of the item, either before or after a move. If omitted, item stays in the same state it was.
+
+Examples:
+`s$se->d` *Damage an exhausted sword.*
+`r+t+s$d->su` *Repair three items.*
+
+### Available Quests
+This is a Location.  
+`Q`
+
+### Relationship Status
+* `h` = Hostile
+* `0` = Indifferent
+* `1` = One to the right of Indifferent
+* `2` = One to the left of Allied
+* `a` = Allied
+
+### Relationship Changes
+`$_(Faction)->(Relationship Status)`
+* `Faction` = The faction the relationship is with.
+* `Relationship Status` = Where the relationship ends up.
+
 ## Riverfolk Company
 
 * `t_f` = Fox trade post
@@ -143,6 +227,53 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 ### Set Prices
 `${_(Price Type)}->(New Price)`
 * `_(Price Type)` = If omitted, all prices are set to the new price.
+
+### Funds at End of Turn
+Use this notation only at the end of the turn. If this is omitted, funds are assumed to be at zero.
+`$_f->(Number)`
+* `Number` = The number of funds on the Riverfolk's board.
+
+## Lizard Cult
+* `b_f` = Fox garden
+* `b_r` = Rabbit garden
+* `b_m` = Mouse garden
+
+### Outcast
+Set the Outcast Suit.
+`$_O->(Suit)`
+
+Set the Hated Outcast Suit.
+`$_HO->(Suit)`
+
+## Underground Duchy
+* `b_c` = Citadel
+* `b_m` = Market
+* `0` = Burrow (Clearing Number)
+
+### Ministers
+`#(minister name, all lower case no spaces)`
+
+Ministers are swayed to your faction board, in the notation.
+
+Example: `#duchessofmud->$`
+
+## Covid Conspiracy
+
+* `t = Facedown token
+* `t_b` = Bomb
+* `t_s` = Snare
+* `t_r` = Raid
+* `t_e` = Extortion
+
+### Exposure
+`?P(Token)`  
+Success or failure is conveyed by the actions that follow (give card or remove token).
+
+### Flip Plot
+`t(Clearing)^`
+
+### Trick
+`t(Clearing)<->t(Clearing)`
 
 # Example Turns
 
