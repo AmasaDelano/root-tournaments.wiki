@@ -102,7 +102,7 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 * `f` = boot (for "foot")
 
 ## Craft
-`Z(Item)`
+`Z(Item)`  
 `Z(card name or abbreviation, all lowercase)`
 
 ## Score Points
