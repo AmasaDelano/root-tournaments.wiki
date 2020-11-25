@@ -279,10 +279,10 @@ Success or failure is conveyed by the actions that follow (give card or remove t
 
 Notation below: `Game Notation` *Commentary on the game.*
 
-`Fall, E&P` *The board and deck used.*
-`Edu: M`
-`Billy: O`
-`Justin: P`
+`Fall, E&P` *The board and deck used.*  
+`Edu: M`  
+`Billy: O`  
+`Justin: P`  
 `Guerric: W`
 
 `//C:t_k->2;w->1+2+3+5+6+7+8+9+10+11+12;b_s->2;b_w->5;b_r->10//` *Marquise sets up Keep in the top right corner.*  
