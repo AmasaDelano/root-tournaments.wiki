@@ -259,11 +259,11 @@ Example: `#duchessofmud->$`
 
 ## Covid Conspiracy
 
-* `t = Facedown token
-* `t_b` = Bomb
-* `t_s` = Snare
-* `t_r` = Raid
-* `t_e` = Extortion
+* `t` = Facedown plot
+* `t_b` = Bomb plot
+* `t_s` = Snare plot
+* `t_r` = Raid plot
+* `t_e` = Extortion plot
 
 ### Exposure
 `?P(Token)`  
