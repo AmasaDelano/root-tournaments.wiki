@@ -186,7 +186,7 @@ This counts as a Location.
 * `t` = Track (appropriate to the Item)
 
 ### Item Locations
-These are Locations.
+These are Locations.  
 `(Faction Board){Board Area}{Item State}`
 * `Board Area` = If omitted, the item stays in the same area it was.
 * `Item State` = The state of the item, either before or after a move. If omitted, item stays in the same state it was.
