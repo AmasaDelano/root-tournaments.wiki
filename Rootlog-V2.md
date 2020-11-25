@@ -22,7 +22,7 @@ To handle different factions having very different moves and abilities, Rootlog 
 
 # General Syntax
 
-## Brackets
+## Brackets in Syntax
 * `{X}`=optional
 * `(X)`=required, but variable
 * `X`=constant (i.e. no brackets, an actual "X")
