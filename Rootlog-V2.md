@@ -106,8 +106,8 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 `Z(card name or abbreviation, all lowercase)`
 
 ## Score or Lose Points
-`{Faction}++{Number}`  
-`{Faction}--{Number}`
+`{Faction}++{Number}` *Score points.*  
+`{Faction}--{Number}` *Lose points.*
 * `Faction` = If omitted, it's the current player's faction.
 * `Number` = Number of points to score. If omitted, it's one.
 
