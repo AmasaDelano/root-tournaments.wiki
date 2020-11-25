@@ -265,7 +265,7 @@ Ministers are swayed to your faction board, in the notation.
 
 Example: `#duchessofmud->$`
 
-## Covid Conspiracy
+## Corvid Conspiracy
 
 * `t` = Facedown plot
 * `t_b` = Bomb plot
