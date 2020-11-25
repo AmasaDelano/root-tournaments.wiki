@@ -49,6 +49,7 @@ To handle different factions having very different moves and abilities, Rootlog 
 * `E`=Eyrie Dynasties
 * `W`=Woodland Alliance
 * `V`=Vagabond
+* `V2`=2nd Vagabond
 * `L`=Lizard Cult
 * `O`=Riverfolk Company
 * `D`=Underground Duchy
@@ -138,13 +139,13 @@ When it's the destination, the item is changed to that state.
 
 ## Game Setup
 `(Map name), (Deck name)`  
-`(Suit)1, (Suit)2... (Suit)12` *This records the clearing suits. Not necessary on the Fall map.*  
+`(Suit)1, (Suit)2... (Suit)12` *This records the clearing suits. Can be omitted on the Fall map.*  
 `Pool: {Faction 1}{Faction 2}...` *Include this line if players will Draft from a limited pool of factions.*  
-`(Player Name): (Faction)` *Repeat this line once for each player.*  
+`(Player Name): (Faction)` *Repeat this line once for each player, in order of draft, if relevant.*  
 * `Map name` = `Fall`, `Winter`, `Lake`, or `Mountain`
 * `Deck name` = `Standard` or `E&P`
 
-*Record faction setup using the regular notation. Each faction takes a "Setup" turn, in the notation, so the first turn can always be read as the setup.*
+Record faction setup using game notation. Each faction takes a "Setup" turn (in the notation), so the first turn recorded can always be read as the setup.
 
 # Special Faction Syntax
 
@@ -215,7 +216,8 @@ This is a Location.
 * `a` = Allied
 
 ### Relationship Changes
-`$_(Faction)->(Relationship Status)`
+`{Vagabond Faction}$_(Faction)->(Relationship Status)`
+* `Vagabond Faction` = The Vagabond whose relationship is changing (`V` or `V2`). If omitted, it's the current player.
 * `Faction` = The faction the relationship is with.
 * `Relationship Status` = Where the relationship ends up.
 
@@ -235,7 +237,7 @@ This is a Location.
 * `_(Price Type)` = If omitted, all prices are set to the new price.
 
 ### Funds at End of Turn
-Use this notation only at the end of the turn. If this is omitted, funds are assumed to be at zero.
+Use this notation only at the end of the turn. If this is omitted, funds are assumed to be at zero.  
 `$_f->(Number)`
 * `Number` = The number of funds on the Riverfolk's board.
 
@@ -273,7 +275,7 @@ Example: `#duchessofmud->$`
 
 ### Exposure
 `?P(Token)`  
-Success or failure is conveyed by the actions that follow (give card or remove token).
+Success or failure of the guess is conveyed by the actions that follow (give card or remove token).
 
 ### Flip Plot
 `t(Clearing)^`
