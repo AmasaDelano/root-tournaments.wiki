@@ -170,7 +170,7 @@ This is a Location.
 `$_(Decree Column)`
 * `Decree Column` = The column cards are being added to or removed from.
 
-#### Discarding the Decree (including Viziers)
+### Discard all Cards in the Decree (including Viziers)
 `#$_->`
 
 ### Leaders
