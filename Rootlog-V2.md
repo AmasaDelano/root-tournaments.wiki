@@ -2,15 +2,20 @@
 
 This is a WIP. Questions and Feedback are greatly appreciated.
 
-Inspired by Nevakanezah's [Rootlog](https://boardgamegeek.com/thread/2543149/article/36304225) notation.
+Inspired by and heavily drawing on Nevakanezah's [Rootlog](https://boardgamegeek.com/thread/2543149/article/36304225) notation.
 
 The following introduction (from Rootlog link above) applies to Rootlog V2 as well:
 
 "Rootlog" is a unified notation system for tracking turn activity in the board game Root, produced by Leder Games inc.
 
-This system is designed to record turn actions in a concise manner that can be quickly recorded by hand, and is inspired in part by algebraic notation in Chess. Rootlog aims to remain somewhat human-readable while trying to minimize the complexity of automated parsing in the future.
+This system is inspired in part by algebraic notation in Chess.
 
-To achieve this, Rootlog eschews recording the names of each faction-specific action, and instead records the movement of game pieces incurred by those actions; this means that readers must employ a modicum of intuition to understand the choices made during each turn.
+To handle different factions having very different moves and abilities, Rootlog eschews recording the names of each faction-specific action, and instead records the movement of game pieces incurred by those actions; this means that readers must employ a modicum of intuition to understand the choices made during each turn.
+
+# Goals
+* To track legal changes to board state.
+* To allow quick recording of actions by hand during a game.
+* To allow easy reading of actions, by both machines and humans.
 
 # Improvement Space
 
