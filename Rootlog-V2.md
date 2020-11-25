@@ -116,8 +116,10 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 * `Number` = Number of points to lose. If empty, it's one.
 
 ## Game Setup
-`(Map name), (Deck name)`
+`(Map name), (Deck name)`  
 `(Suit)1, (Suit)2... (Suit)12` *This records the clearing suits. Not necessary on the Fall map.*
+* `Map name` = `Fall`, `Winter`, `Lake`, or `Mountain`
+* `Deck name` = `Standard` or `E&P`
 
 *Record faction setup using the regular notation. Each faction takes a "Setup" turn, in the notation, so the first turn can always be read as the setup.*
 
@@ -147,3 +149,21 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 ### Set Prices
 `${_(Price Type)}->(New Price)`
 * `_(Price Type)` = If omitted, all prices are set to the new price.
+
+# Example Turns
+
+Notation below: `Game Notation` *Commentary on the game.*
+
+`Fall, E&P` *The board and 
+
+`//C:t_k->2;w->1+2+3+5+6+7+8+9+10+11+12;b_s->2;b_w->5;b_r->10//` *Marquise sets up Keep in the top right corner.*
+`//O:w->10+11;2w->5;$->3//` *Riverfolk spread out warriors a bit, set all prices to 3.*
+`//P:w->4+8+9//` *Corvids place into the bottom left corner of the board.*
+`//W://` *Woodland Alliance setup is included to indicate they're in the game, but is blank because no actions were taken.*
+
+`//C:3w->O$;B#O$->C;Zrabbitpartisans;b_r->6;++;w->6+10;M#C->;t->2;B#C->;b_s->3;++;#->C//` *Buys a Bird card from Riverfolk, Overwork + 4 actions means two Builds this turn.*
+`//O:3#->O;w$->5;2w$->;t_r->5;w->5;++2;$_h->4//` *Fill up their card shop, put a trade post out. Cards get more expensive.*
+`//P:F#P->;w->1+6+12+8;w1->9;2w9->4;w4->;t->4;#->P//` *One plot goes out.*
+`//W:3w->O$;B#O->W;3B#$->;t->12+11+9;++2;Zmurinebroker;Zh;++2;2#W->$;#->W//` *Lucky 3 Bird Supporters stack gives them lots of options.*
+
+... game was continued ...
