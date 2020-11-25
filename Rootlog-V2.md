@@ -95,8 +95,8 @@ A term for reference in other syntax. Includes Clearings, Faction Boards, Player
 * `Where it is` = The Location where the Pieces or Cards are. If omitted, it's the draw pile for a Card or the supply for a Piece.
 * `Destination` = The Location where they will be moved to. If omitted, it's the discard pile for a Card or the supply for a Piece.
 
-### Convenient addition to "Move": Combining Multiple Pieces, Cards, or Clearings
-Combine Pieces, Cards, Items, or Clearings with + to show simultaneous or immediate sequential movement, for instance, with the Marquise's Recruit or Gather Wood actions. If Clearings are combined, that means that the shown number of Pieces went to *each* Clearing.
+### Combining Multiple Pieces, Cards, or Clearings (a convenient addition to "Move")
+Combine Pieces, Cards, Items, or Clearings with `+` to show simultaneous or immediately sequential movement, for example, with the Marquise's Recruit or Gather Wood actions. If Clearings are combined, that means that the shown number of Pieces went to *each* Clearing.
 
 **Combining Example:**
 `//C:t->3+2+11;w->2+6+9+10;t3+t2+t11->;b_s->7;#->C//`
@@ -122,6 +122,10 @@ Combine Pieces, Cards, Items, or Clearings with + to show simultaneous or immedi
 * `u` = Face-up
 * `e` = Exhausted (or face-down)
 
+### Using Item States as Locations
+When it's the starting point, choose the item to move that's in that state, esp. when there are similar items to choose from.  
+When it's the destination, the item is changed to that state.
+
 ## Craft
 `Z(Item)`  
 `Z(card name or abbreviation, all lowercase)`
@@ -129,13 +133,14 @@ Combine Pieces, Cards, Items, or Clearings with + to show simultaneous or immedi
 ## Score or Lose Points
 `{Faction}++{Number}` *Score points.*  
 `{Faction}--{Number}` *Lose points.*
-* `Faction` = If omitted, it's the current player's faction.
+* `Faction` = The faction scoring points. If omitted, it's the current player's faction.
 * `Number` = Number of points to score. If omitted, it's one.
 
 ## Game Setup
 `(Map name), (Deck name)`  
-`(Suit)1, (Suit)2... (Suit)12` *This records the clearing suits. Not necessary on the Fall map.*
-`(Player Name): (Faction)` *Repeat this line once for each player.*
+`(Suit)1, (Suit)2... (Suit)12` *This records the clearing suits. Not necessary on the Fall map.*  
+`Pool: {Faction 1}{Faction 2}...` *Include this line if players will Draft from a limited pool of factions.*  
+`(Player Name): (Faction)` *Repeat this line once for each player.*  
 * `Map name` = `Fall`, `Winter`, `Lake`, or `Mountain`
 * `Deck name` = `Standard` or `E&P`
 
