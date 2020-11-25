@@ -62,7 +62,7 @@ To achieve this, Rootlog eschews recording the names of each faction-specific ac
 * `Suit` = Suit of the card. If empty, it's either any suit or unknown.
 
 ## Clearings
-(Number)
+`(Number)`
 * `Number` = 1-12, according to the Law of Rootbotics map diagrams.
 
 ## Faction Boards
@@ -73,11 +73,11 @@ To achieve this, Rootlog eschews recording the names of each faction-specific ac
 `(Faction)`
 
 ## Locations
-For reference in other syntax. Includes Clearings, Faction Boards, and Player Hands.
+A term for reference in other syntax. Includes Clearings, Faction Boards, and Player Hands.
 
 ## Battles
-`{Attacking Faction}X(Defending Faction)(Clearing){(Suit)A}{(Suit)A}`
-* `Attacking Faction` = If omitted, it's the current player's faction.
+`{Attacker Faction}X(Defender Faction)(Clearing){(Suit)A}{(Suit)A}`
+* `Attacker Faction` = If omitted, it's the current player's faction.
 * `(Suit)A` = An ambush card. First one is defender's, second one is attacker's.
 
 ## Move
