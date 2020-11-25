@@ -166,7 +166,7 @@ Record faction setup using game notation. Each faction takes a "Setup" turn (in 
 * `b` = Build
 
 ### Decree
-This counts as a Location.  
+This is a Location.  
 `$_(Decree Column)`
 * `Decree Column` = The column cards are being added to or removed from.
 
