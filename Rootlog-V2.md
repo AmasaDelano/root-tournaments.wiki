@@ -2,9 +2,7 @@
 
 This is a WIP. Questions and Feedback are greatly appreciated.
 
-Inspired by and heavily drawing on Nevakanezah's [Rootlog](https://boardgamegeek.com/thread/2543149/article/36304225) notation.
-
-The following introduction (from Rootlog link above) applies to Rootlog V2 as well:
+Inspired by and heavily drawing on Nevakanezah's [Rootlog](https://boardgamegeek.com/thread/2543149/article/36304225) notation. Parts of this introduction and other sections are copied from his work there.
 
 "Rootlog" is a unified notation system for tracking turn activity in the board game Root, produced by Leder Games inc.
 
