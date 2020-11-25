@@ -105,15 +105,11 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 `Z(Item)`  
 `Z(card name or abbreviation, all lowercase)`
 
-## Score Points
-`{Faction}++{Number}`
-* `Faction` = If omitted, it's the current player's faction.
-* `Number` = Number of points to score. If omitted, it's one.
-
-## Lose Points
+## Score or Lose Points
+`{Faction}++{Number}`  
 `{Faction}--{Number}`
 * `Faction` = If omitted, it's the current player's faction.
-* `Number` = Number of points to lose. If empty, it's one.
+* `Number` = Number of points to score. If omitted, it's one.
 
 ## Game Setup
 `(Map name), (Deck name)`  
