@@ -1,5 +1,3 @@
-ROOTLOG V2
-
 # About
 
 This is a WIP. Questions and Feedback are greatly appreciated.
@@ -239,10 +237,10 @@ Use this notation only at the end of the turn. If this is omitted, funds are ass
 * `b_m` = Mouse garden
 
 ### Outcast
-Set the Outcast Suit.
+#### Set the Outcast Suit.
 `$_O->(Suit)`
 
-Set the Hated Outcast Suit.
+#### Set the Hated Outcast Suit.
 `$_HO->(Suit)`
 
 ## Underground Duchy
