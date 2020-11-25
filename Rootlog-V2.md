@@ -126,10 +126,8 @@ Combine Pieces, Cards, or Clearings with + to show simultaneous or immediate seq
 * `b_s` = Sawmill
 * `b_w` = Workshop
 * `b_r` = Recruiter
-
 * `t_k` = Keep
 * `t` = Wood
-
 
 ## Riverfolk Company
 
