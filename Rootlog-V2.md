@@ -161,7 +161,7 @@ Notation below: `Game Notation` *Commentary on the game.*
 `//P:w->4+8+9//` *Corvids place into the bottom left corner of the board.*  
 `//W://` *Woodland Alliance setup is included to indicate they're in the game, but is blank because no actions were taken.*
 
-`//C:3w->O$;B#O$->C;Zrabbitpartisans;b_r->6;++;w->6+10;M#C->;t->2;B#C->;b_s->3;++;#->C//` *Buys a Bird card from Riverfolk, Overwork + 4 actions means two Builds this turn.*  
+`//C:3w->O$;B#O$->C;t->2;Zrabbitpartisans;t2->;b_r->6;++;w->6+10;M#C->;t->2;B#C->;t2->;b_s->3;++;#->C//` *Buys a Bird card from Riverfolk, Overwork + 4 actions means two Builds this turn.*  
 `//O:3#->O;w$->5;2w$->;t_r->5;w->5;++2;$_h->4//` *Fill up their card shop, put a trade post out. Cards get more expensive.*  
 `//P:F#P->;w->1+6+12+8;w1->9;2w9->4;w4->;t->4;#->P//` *One plot goes out.*  
 `//W:3w->O$;B#O->W;3B#$->;t->12+11+9;++2;Zmurinebroker;Zh;++2;2#W->$;#->W//` *Lucky 3 Bird Supporters stack gives them lots of options.*
