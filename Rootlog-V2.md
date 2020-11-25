@@ -288,7 +288,7 @@ Success or failure of the guess is conveyed by the actions that follow (give car
 Notation below: `Game Notation` *Commentary on the game.*
 
 `Fall, E&P` *The board and deck used.*  
-`Pool: CDOPW`  
+`Pool: CDOPW` *Faction pool to draft from.*  
 `Guerric: W`  
 `Justin: P`  
 `Billy: O`  
