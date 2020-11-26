@@ -74,6 +74,30 @@ To handle different factions having very different moves and abilities, Rootlog 
 * `Suit` = Suit of the card. If empty, it's either any suit or unknown.
 * `card name` = The name of the card, all lower case with no spaces. If omitted, it's assumed it doesn't matter.
 
+## Item Types
+* `s` = sword
+* `b` = bag
+* `c` = coin
+* `x` = crossbow ("xbow")
+* `h` = hammer
+* `t` = tea
+* `r` = to"r"ch 
+* `f` = boot (for "foot")
+
+## Item States
+* `r` = Face-up ("refreshed")
+* `e` = Face-down ("exhausted")
+
+## Items
+`%<item type>[_<item state>]`
+* `item type` - type of the item
+* `item state` - Current state of the item. Omit if there's only one available, for example, if there are only face-up swords.
+
+### Changing Item State
+`<Item>[Location]-><item state>`
+* `Location` = The Location the item is in. Item states are changed in place. If omitted, it's the current player's faction board.
+* `item state` = the new state for the item
+
 ## Clearings
 `<Number>`
 * `Number` = 1-12, according to the Law of Rootbotics map diagrams.
@@ -87,7 +111,7 @@ To handle different factions having very different moves and abilities, Rootlog 
 * `Faction` = Faction whose hand this is.
 
 ## Locations
-A term for reference in other syntax. Includes Clearings, Faction Boards, Player Hands, Item States, and other locations named under Special Faction Syntax.
+A term for reference in other syntax. Includes Clearings, Faction Boards, Player Hands, and other locations named under Special Faction Syntax.
 
 ## Battles
 `[Attacker Faction]X<Defender Faction><Clearing>[<Suit>a][<Suit>a]`
@@ -113,24 +137,6 @@ Combine Pieces, Cards, Items, or Clearings with `+` to show simultaneous or imme
 * `Card` = The card(s) being revealed. If omitted, it's their whole hand.
 * `Faction` = The faction revealing the card(s). If omitted, it's the current player's faction.
 * `Target Faction` = The faction the card is revealed to. If omitted, it's the entire table.
-
-## Items
-* `s` = sword
-* `b` = bag
-* `c` = coin
-* `x` = crossbow ("xbow")
-* `h` = hammer
-* `t` = tea
-* `r` = to"r"ch 
-* `f` = boot (for "foot")
-
-### Item States
-* `u` = Face-up
-* `e` = Exhausted (or face-down)
-
-### Using Item States as Locations
-When it's the starting point, choose the item to move that's in that state, esp. when there are similar items to choose from.  
-When it's the destination, the item is changed to that state.
 
 ## Craft
 `Z<Item>`  
@@ -200,13 +206,15 @@ Example: `#commander->$`
 
 ### Item Locations
 These are Locations.  
-`<Faction Board>[board area][Item State]`
-* `board area` = If omitted, the item stays in the same area it was.
-* `Item State` = The state of the item, either before or after a move. If omitted, item stays in the same state it was.
+`<Faction Board>_[board area]`
+* `board area` = If omitted, it's the satchel.
 
 Examples:
-`s$se->d` *Damage an exhausted sword.*
-`r+t+s$d->su` *Repair three items.*
+`%s_e$_d->r` *Refresh an exhausted, damaged sword.*
+`%r+%t+%s$_d->$_s;` *Repair three items.*
+
+### An Evening's Rest (repair and refresh all damaged items)
+`$_d->$_s_r`
 
 ### Available Quests
 This is a Location.  
@@ -292,23 +300,21 @@ Success or failure of the guess is conveyed by the actions that follow (give car
 
 # Example Turns
 
-Notation below: `Game Notation` *Commentary on the game.*
+Fall, E&P // The board and deck used.  
+Pool: CDOPW // Faction pool to draft from.  
+Guerric: W
+Justin: P  
+Billy: O  
+Edu: C
 
-`Fall, E&P` *The board and deck used.*  
-`Pool: CDOPW` *Faction pool to draft from.*  
-`Guerric: W`  
-`Justin: P`  
-`Billy: O`  
-`Edu: C`
+//C:t_k->2;w->1+2+3+5+6+7+8+9+10+11+12;b_s->2;b_w->5;b_r->10 // Marquise sets up Keep in the top right corner.
+//O:w->10+11;2w->5;$->3 // Riverfolk spread out warriors a bit, set all prices to 3.  
+//P:w->4+8+9 // Corvids place into the bottom left corner of the board.  
+//W: // Woodland Alliance setup is included to indicate they're in the game, but is blank because no actions were taken.
 
-`//C:t_k->2;w->1+2+3+5+6+7+8+9+10+11+12;b_s->2;b_w->5;b_r->10//` *Marquise sets up Keep in the top right corner.*  
-`//O:w->10+11;2w->5;$->3//` *Riverfolk spread out warriors a bit, set all prices to 3.*  
-`//P:w->4+8+9//` *Corvids place into the bottom left corner of the board.*  
-`//W://` *Woodland Alliance setup is included to indicate they're in the game, but is blank because no actions were taken.*
-
-`//C:3w->O$;B#O$->C;t->2;Zrabbitpartisans;t2->;b_r->6;++;w->6+10;M#C->;t->2;B#C->;t2->;b_s->3;++;#->C` *Buys a Bird card from Riverfolk, Overwork + 4 actions means two Builds this turn.*  
-`//O:3#->O;w$->5;2w$->;t_r->5;w->5;++2;$_h->4` *Fill up their card shop, put a trade post out. Cards get more expensive.*  
-`//P:F#P->;w->1+6+12+8;w1->9;2w9->4;w4->;t->4;#->P` *One plot goes out.*  
-`//W:3w->O$;B#O->W;3B#$->;t->12+11+9;++2;Zmurinebroker;Zh;++2;2#W->$;#->W` *Lucky 3 Bird Supporters stack gives them lots of options.*
+//C:3w->O\$;B#O\$->C;t->2;Zrabbitpartisans;t2->;b_r->6;++;w->6+10;M#C->;t->2;B#C->;t2->;b_s->3;++;#->C // Buys a Bird card from Riverfolk, Overwork + 4 actions means two Builds this turn.  
+//O:3#->O;w$->5;2w$->;t_r->5;w->5;++2;\$_h->4 // Fill up their card shop, put a trade post out. Cards get more expensive.  
+//P:F#P->;w->1+6+12+8;w1->9;2w9->4;w4->;t->4;#->P // One plot goes out.  
+//W:3w->O\$;B#O->W;3B#\$->;t->12+11+9;++2;Zmurinebroker;Zh;++2;2#W->$;#->W // Lucky 3 Bird Supporters stack gives them lots of options.
 
 *... game was continued ...*
