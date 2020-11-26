@@ -61,6 +61,7 @@ To handle different factions having very different moves and abilities, Rootlog 
 * `p` = pawn
 * `b` = building
 * `t` = token
+* `r` = raft (Lake map only)
 
 ## Pieces
 `[Faction]<piece type>[_<letter>]`
@@ -146,6 +147,10 @@ Combine Pieces, Cards, Items, or Clearings with `+` to show simultaneous or imme
 `[Faction]--[Number]` *Lose points.*
 * `Faction` = The faction scoring points. If omitted, it's the current player's faction.
 * `Number` = Number of points to score. If omitted, it's one.
+
+## Remove Closed Path (Mountain Map only)
+`c<Clearing>_<Clearing>->`
+* `Clearing` = The two clearings adjacent to the Closed Path.
 
 ## Game Setup (including Draft, if any)
 `<Map Name>, <Deck Name>`  
