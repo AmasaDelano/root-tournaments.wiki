@@ -308,7 +308,7 @@ Billy: O
 Edu: C
 
 //C:t_k->2;w->1+2+3+5+6+7+8+9+10+11+12;b_s->2;b_w->5;b_r->10 // Marquise sets up Keep in the top right corner.
-//O:w->10+11;2w->5;$->3 // Riverfolk spread out warriors a bit, set all prices to 3.  
+//O:w->10+11;2w->5;$_->3 // Riverfolk spread out warriors a bit, set all prices to 3.  
 //P:w->4+8+9 // Corvids place into the bottom left corner of the board.  
 //W: // Woodland Alliance setup is included to indicate they're in the game, but is blank because no actions were taken.
 
