@@ -1,5 +1,3 @@
-ROOTLOG V2
-
 # About
 
 This is a WIP. Questions and Feedback are greatly appreciated.
@@ -245,8 +243,8 @@ This is a Location.
 * `m` = Mercenaries
 
 ### Set Prices
-`$[_<price type>]-><New Price>`
-* `_<price type>` = If omitted, all prices are set to the new price.
+`$_[price type]-><New Price>`
+* `price type` = If omitted, all prices are set to the new price.
 * `New Price` = 1-4, the new price of the service
 
 ### Funds at End of Turn
@@ -288,7 +286,9 @@ If this action is omitted, funds are assumed to be at zero.
 * `t_e` = Extortion plot
 
 ### Exposure
-`?P<plot token>`  
+`?P<plot token><Clearing>`  
+* `plot token` = The type of plot token guessed by the current player, for example, `t_e`.
+* `Clearing` = The clearing the plot token is in
 Success or failure of the guess is conveyed by the actions that follow (give card or remove token).
 
 ### Flip Plot
