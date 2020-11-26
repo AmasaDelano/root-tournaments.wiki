@@ -292,9 +292,9 @@ If this action is omitted, funds are assumed to be at zero.
 
 ### Exposure
 `?P<plot token><Clearing>`  
+Success or failure of the guess is conveyed by the actions that follow (give card or remove token).  
 * `plot token` = The type of plot token guessed by the current player, for example, `t_e`.
-* `Clearing` = The clearing the plot token is in  
-Success or failure of the guess is conveyed by the actions that follow (give card or remove token).
+* `Clearing` = The clearing the plot token is in
 
 ### Flip Plot
 `t<Clearing>^<plot token>`
