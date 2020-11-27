@@ -31,7 +31,7 @@ LilyG: L
 //A:2F#A->/2w->$/#A->$/2w2->7/2w->2/2#->A // Skipped Birdsong intentionally.
 
 //L:$_o->F/B#^/w->$/2F#^/2w->12/M#L->/++2/M#^/w->11/Z%x/++/2#->L
-//C:t->4+5+11/Zsaboteurs/2B#C->/w->4+5+11/3w5->1/XE1/2Ew1+Eb1->/++/XA7/2w7+Aw7->/w6->7/w5->11/2#->C // Aood in 5 was placed after Evening. Bird spends were off-screen, but assumed to happen.
+//C:t->4+5+11/Zsaboteurs/2B#C->/w->4+5+11/3w5->1/XE1/2Ew1+Eb1->/++/XA7/2w7+Aw7->/w6->7/w5->11/2#->C // Wood in 5 was placed after Evening. Bird spends were off-screen, but assumed to happen.
 //E:M#E->$_x/R#E->$_r/w->12/2w->9/w12->9/3w9->1/XC1/w1->/M#C->/3Cw1->4/b->1/++3
 //A:2R#$->/t->7/++/2#A->$/w2->7/2w->2/2#->A
 
