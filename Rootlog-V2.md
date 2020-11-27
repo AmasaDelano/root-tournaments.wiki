@@ -331,4 +331,4 @@ Edu: C
 Click below to study entire games written in Rootlog.
 
 * [Root Winter Tournament, Round 2, Game 3](https://github.com/AmasaDelano/root-tournaments/wiki/(Rootlog-Example)-Winter-Tournament,-Round-2,-Game-3)
-* [Root Winter Tournament, Round 2, Game 3](https://github.com/AmasaDelano/root-tournaments/wiki/(Rootlog-Example)-Winter-Tournament,-Round-2,-Game-4)
+* [Root Winter Tournament, Round 2, Game 4](https://github.com/AmasaDelano/root-tournaments/wiki/(Rootlog-Example)-Winter-Tournament,-Round-2,-Game-4)
