@@ -1,5 +1,5 @@
 # Root Winter Tournament - Round 2, Game 3
-Played 25 November 2020.
+Played 25 November 2020.  
 https://www.twitch.tv/videos/815817517
 
 ```
