@@ -1,5 +1,5 @@
 # Root Winter Tournament - Round 2, Game 4
-Played 24 Nov 2020.
+Played 24 Nov 2020.  
 https://www.twitch.tv/videos/814521286
 
 ```
