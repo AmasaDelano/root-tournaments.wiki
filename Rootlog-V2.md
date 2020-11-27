@@ -212,8 +212,8 @@ These are Locations.
 `<Faction Board>_[board area]`
 * `board area` = If omitted, it's the satchel.
 
-Examples:
-`%s_e$_d->r` *Refresh an exhausted, damaged sword.*
+Examples:  
+`%s_e$_d->r` *Refresh an exhausted, damaged sword.*  
 `%r+%t+%s$_d->$_s` *Repair three items.*
 
 ### An Evening's Rest (repair and refresh all damaged items)
