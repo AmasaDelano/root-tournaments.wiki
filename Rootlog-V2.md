@@ -29,15 +29,15 @@ To handle different factions having very different moves and abilities, Rootlog 
 
 ## Separating Actions and Turns
 * In syntax, "current player" means the player who's currently taking their turn.
-* `/` separates actions recorded within the same turn.
-* Use a line break between each Faction's turn.
-* Comments can be put at the end of a line like this: `// [Comment]`.
+* `/` or `;` separates actions recorded within the same turn.
+* Use a line break between each Faction's turn. Optionally, add an extra line after each round (when everyone's taken a turn), to make it more human-readable.
+* Commentary can be put at the end of a line like this: `// [Commentary]`.
 
 ### Start Turn
 `//<Faction>:`
 
 ### End of Game
-`Winner: <Faction(s)>`
+`Winner: <Factions...>`
 
 ## Suits
 * `B` = Bird
@@ -48,7 +48,7 @@ To handle different factions having very different moves and abilities, Rootlog 
 ## Factions
 * `C` = Marquise de Cat
 * `E` = Eyrie Dynasties
-* `W` = Woodland Alliance
+* `A` = Woodland Alliance
 * `V` = Vagabond
 * `G` = 2nd Vagabond
 * `L` = Lizard Cult
@@ -121,14 +121,8 @@ A term for reference in other syntax. Includes Clearings, Faction Boards, Player
 `[Number]<Piece, Card, or Item>[Where it is]->[Destination]`
 * `Number` = How many of the Piece, Card, or Item are involved. If omitted, it's one.
 * `Piece, Card, or Item` = See Piece, Card, and Item sections above.
-* `Where it is` = The Location where the Pieces or Cards are. If omitted, it's the draw pile for a Card or the supply for a Piece.
+* `Where it is` = The Location where the Pieces or Cards are. If omitted, it's the draw pile for a card, the supply for a warrior, building, item, or token, and the clearing or forest it's in for a pawn.
 * `Destination` = The Location where they will be moved to. If omitted, it's the discard pile for a Card or the supply for a Piece.
-
-#### Optional: Combining Multiple Pieces, Cards, Items, or Clearings (a convenient addition to "Move")
-Combine Pieces, Cards, Items, or Clearings with `+` to show simultaneous or immediately sequential movement, for example, with the Marquise's Recruit or Gather Wood actions. If Clearings are combined, that means that the shown number of Pieces went to *each* Clearing.
-
-**Combining Example:**
-`//C:t->3+2+11/w->2+6+9+10/t3+t2+t11->/b_s->7/#->C//`
 
 ## Revealing
 `[Number][Card][Faction]^[Target Faction]`
@@ -136,6 +130,13 @@ Combine Pieces, Cards, Items, or Clearings with `+` to show simultaneous or imme
 * `Card` = The card(s) being revealed. If omitted, it's their whole hand.
 * `Faction` = The faction revealing the card(s). If omitted, it's the current player's faction.
 * `Target Faction` = The faction the card is revealed to. If omitted, it's the entire table.
+
+#### Optional: Combining Multiple Pieces, Cards, Items, or Clearings (a convenient addition to "Move" and "Reveal")
+Combine pieces, cards, or items with `+` to show simultaneous or immediately sequential movement, for example, with the Marquise's Recruit or Gather Wood actions. If Clearings are combined, that means that the shown number of Pieces went to *each* Clearing.
+
+**Combining Examples:**
+`w->3+2+11` *Place 1 warrior each on clearings 3, 2, and 11.*  
+`b3+2w3->` *Remove a building and 2 warriors from clearing 3.*
 
 ## Craft
 `Z<Item>`  
@@ -209,11 +210,11 @@ Example: `#commander->$`
 
 ### Item Locations
 These are Locations.  
-`<Faction Board>_[board area]`
-* `board area` = If omitted, it's the satchel.
+`<Faction Board>[_<board area>]`
+* `_<board area>` = If omitted, it's the satchel.
 
-Examples:  
-`%s_e$_d->r` *Refresh an exhausted, damaged sword.*  
+Examples:
+`%s_e$_d->r` *Refresh an exhausted, damaged sword.*
 `%r+%t+%s$_d->$_s` *Repair three items.*
 
 ### An Evening's Rest (repair and refresh all damaged items)
@@ -223,18 +224,18 @@ Examples:
 This is a Location.  
 `Q`
 
+### Relationship Marker
+`[Vagabond Faction]_<Faction>`
+* `Vagabond Faction` = The Vagabond whose relationship is changing (`V` or `G`). If omitted, it's the current player.
+* `Faction` = The faction the relationship is with.
+
 ### Relationship Status
+This is a Location, on the `Vagabond Faction`'s board (see Relationship Marker).  
 * `h` = Hostile
 * `0` = Indifferent
 * `1` = One to the right of Indifferent
 * `2` = One to the left of Allied
 * `a` = Allied
-
-### Relationship Changes
-`[Vagabond Faction]$_<Faction>-><relationship status>`
-* `Vagabond Faction` = The Vagabond whose relationship is changing (`V` or `G`). If omitted, it's the current player.
-* `Faction` = The faction the relationship is with.
-* `relationship status` = Where the relationship ends up.
 
 ## Riverfolk Company
 
@@ -294,7 +295,6 @@ If this action is omitted, funds are assumed to be at zero.
 `?P<plot token><Clearing>`  
 * `plot token` = The type of plot token guessed by the current player, for example, `t_e`.
 * `Clearing` = The clearing the plot token is in
-
 Success or failure of the guess is conveyed by the actions that follow (give card or remove token).
 
 ### Flip Plot
@@ -307,8 +307,8 @@ Success or failure of the guess is conveyed by the actions that follow (give car
 # Example Turns
 
 ```Fall, E&P // The board and deck used.  
-Pool: CDOPW // Faction pool to draft from.  
-Guerric: W
+Pool: CDOPA // Faction pool to draft from.  
+Guerric: A
 Justin: P  
 Billy: O  
 Edu: C
@@ -316,19 +316,12 @@ Edu: C
 //C:t_k->2/w->1+2+3+5+6+7+8+9+10+11+12/b_s->2/b_w->5/b_r->10 // Marquise sets up Keep in the top right corner.
 //O:w->10+11/2w->5/$_->3 // Riverfolk spread out warriors a bit, set all prices to 3.  
 //P:w->4+8+9 // Corvids place into the bottom left corner of the board.  
-//W: // Woodland Alliance setup is included to indicate they're in the game, but is blank because no actions were taken.
+//A: // Woodland Alliance setup is included to indicate they're in the game, but is blank because no actions were taken.
 
 //C:3w->O$/B#O->C/t->2/Zrabbitpartisans/t2->/b_r->6/++/w->6+10/M#C->/t->2/B#C->/t2->/b_s->3/++/#->C // Buys a Bird card from Riverfolk to Overwork, Recruit, and do two Builds.  
 //O:3#->O/w$->5/2w$->/t_r+w->5/++2/$_h->4 // Fill up their card shop, put out a trade post. Cards get more expensive.  
 //P:F#P->/w->1+6+12+8/w1->9/2w9->4/w4->/t->4/#->P // One plot goes out.  
-//W:3w->O$/B#O->W/3B#$->/t->12+11+9/++2/Zmurinebroker/Zh/++2/2#W->$/#->W // Lucky 3 Bird Supporters stack gives them lots of options.
+//A:3w->O$/B#O->A/3B#$->/t->12+11+9/++2/Zmurinebroker/Zh/++2/2#A->$/#->A // Lucky 3 Bird Supporters stack gives them lots of options.
 ```
 
 *... game was continued ...*
-
-# Example Games
-
-Click below to study entire games written in Rootlog.
-
-* [Root Winter Tournament, Round 2, Game 3](https://github.com/AmasaDelano/root-tournaments/wiki/(Rootlog-Example)-Winter-Tournament,-Round-2,-Game-3)
-* [Root Winter Tournament, Round 2, Game 4](https://github.com/AmasaDelano/root-tournaments/wiki/(Rootlog-Example)-Winter-Tournament,-Round-2,-Game-4)
