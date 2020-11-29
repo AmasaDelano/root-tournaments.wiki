@@ -278,7 +278,7 @@ This is a Location.
 `Q`
 
 ### Relationship Marker
-`[Vagabond Faction]_<Faction>`
+`[Vagabond Faction]$_<Faction>`
 * `Vagabond Faction` = The Vagabond whose relationship is changing (`V` or `G`). If omitted, it's the current player.
 * `Faction` = The faction the relationship is with.
 
