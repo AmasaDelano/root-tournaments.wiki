@@ -58,7 +58,7 @@ Marcus the Cat: D
 //V:2%x+%r->r/p->11/%f->e/p->12/%r+2%x->e/3#V->C/$_C->2/3#->V // Same here. Also, the actual relationship marker was not moved to 2.
 
 //D:2w->0/F#D->/t+4w0->9/w0->9/XC9Fa/(2w+2Cw)9->/F#C->/2Cw->1/XC9/2Cb_r->9/++2/3w9->0/R#D->/++/#->D
-//C:#->C+G/t->1+9+12/Z%f/++/Z%t/++2/t1+t9+t12->/b_w->6/++3/(M+R+B+F)C->/t->1+9+12/B#C->/t1+t9+t12->/b_s->2/++4
+//C:#->C+G/t->1+9+12/Z%f/++/Z%t/++2/t1+t9+t12->/b_w->6/++3/(M+R+B+F)#C->/t->1+9+12/B#C->/t1+t9+t12->/b_s->2/++4
 
 Winner: CGV // Likely the only three-player win we'll see in a Root tournament.
 
