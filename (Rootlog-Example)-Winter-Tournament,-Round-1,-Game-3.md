@@ -35,7 +35,7 @@ Marcus the Cat: D
 //D:3w->0/3w0->10/w10->9/XC10/(3Cw+2w)10->/F#C->/3Cw->1/(2F+2M)#^/#baronofdirt->$/++3/++
 //C:t->1/Zbank/t1->/b_s->12/++/2w->9/XG1/w1->/G$_C->h/(%s+%b)G$->d/#->C
 //G:%r+%b+%h->r/p->9/R#domG->/8_9->/++/%h->e/%s$_d->s/%r->e/F#foxfolksteel->G/#->G
-//V:%f+%r+%h->r/p->9/%h->e/Zarmorers/%f->e/M#domV->/11_12->/++/%r->e/%f12->$/#->V
+//V:%f+%r+%h->r/p->9/%h->e/Zarmor/%f->e/M#domV->/11_12->/++/%r->e/%f12->$/#->V
 
 //D:3w->0/3w0->19/3w10->12/XV12/(2%f+%r+%h)V$->d/XC12/(2Cw+Cb_s+w)12->/++/F#D->/3_7->/++/3#^/#banker->$/++2/#->D/++ // Sway happened offscreen, not sure which cards were revealed.
 //C:#->C+V/t->1/t1->/b_s->9/++/2w->9/XD9/B#C->/XD9/Dw9->/#->C
