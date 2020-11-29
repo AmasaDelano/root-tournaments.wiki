@@ -1,6 +1,6 @@
 # About
 
-This is a WIP. Questions and Feedback are greatly appreciated.
+This is a WIP. Current version: V2.1 (updated 29 Nov 2020). Questions and Feedback are greatly appreciated.
 
 Inspired by and heavily drawing on Nevakanezah's [Rootlog](https://boardgamegeek.com/thread/2543149/article/36304225) notation. Parts of this introduction and other sections are copied from his work there.
 
@@ -30,7 +30,7 @@ To handle different factions having very different moves and abilities, Rootlog 
 ## Separating Actions and Turns
 * In syntax, "current player" means the player who's currently taking their turn.
 * `/` or `;` separates actions recorded within the same turn.
-* Use a line break between each Faction's turn. Optionally, add an extra line after each round (when everyone's taken a turn), to make it more human-readable.
+* Use a line break between each Faction's turn. Optionally, add an extra line after each round (when everyone's taken a turn), to make the game more human-readable.
 * Commentary can be put at the end of a line like this: `// [Commentary]`.
 
 ### Start Turn
@@ -38,6 +38,16 @@ To handle different factions having very different moves and abilities, Rootlog 
 
 ### End of Game
 `Winner: <Factions...>`
+
+## Game Setup (including Draft, if any)
+`<Map Name>, <Deck Name>`  
+`<Suit>1, <Suit>2... <Suit>12` *This records the clearing suits. Can be omitted on the Fall map.*  
+`[Pool: [Faction 1][Faction 2]...]` *Include this line if players will Draft from a limited pool of factions.*  
+`<Player Name>: <Faction>` *Repeat this line once for each player, in order of draft, if relevant.*
+* `Map Name` = `Fall`, `Winter`, `Lake`, or `Mountain`  
+* `Deck Name` = `Standard` or `E&P`  
+
+Record faction setup steps using game notation. Each faction takes a "Setup" turn (in the notation), so the first turn recorded can always be read as the setup.
 
 ## Suits
 * `B` = Bird
@@ -101,6 +111,10 @@ To handle different factions having very different moves and abilities, Rootlog 
 `<Number>`
 * `Number` = 1-12, according to the Law of Rootbotics map diagrams.
 
+## Forest
+`<First Clearing>_<Second Clearing>_<Third Clearing>[_<Other Clearings>...]`
+* `Clearings` = All clearings adjacent to the forest, in order from lowest number to highest number.
+
 ## Faction Boards
 `[Faction]$`
 * `Faction` = If omitted, it's the current player's faction.
@@ -110,7 +124,7 @@ To handle different factions having very different moves and abilities, Rootlog 
 * `Faction` = Faction whose hand this is.
 
 ## Locations
-A term for reference in other syntax. Includes Clearings, Faction Boards, Player Hands, and other locations named under Special Faction Syntax.
+A term for reference in other syntax. Includes Clearings, Forests, Faction Boards, Player Hands, and other locations named under Special Faction Syntax.
 
 ## Battles
 `[Attacker Faction]X<Defender Faction><Clearing>[<Suit>a][<Suit>a]`
@@ -121,7 +135,7 @@ A term for reference in other syntax. Includes Clearings, Faction Boards, Player
 `[Number]<Piece, Card, or Item>[Where it is]->[Destination]`
 * `Number` = How many of the Piece, Card, or Item are involved. If omitted, it's one.
 * `Piece, Card, or Item` = See Piece, Card, and Item sections above.
-* `Where it is` = The Location where the Pieces or Cards are. If omitted, it's the draw pile for a card, the supply for a warrior, building, item, or token, and the clearing or forest it's in for a pawn.
+* `Where it is` = The Location where the Pieces or Cards are. If omitted, it's the draw pile for a card, the supply for a warrior, building, or token, or the current player's faction board for an item. It's always omitted for a pawn, and it's the pawn's current location.
 * `Destination` = The Location where they will be moved to. If omitted, it's the discard pile for a Card or the supply for a Piece.
 
 ## Revealing
@@ -149,19 +163,14 @@ Combine pieces, cards, or items with `+` to show simultaneous or immediately seq
 * `Faction` = The faction scoring points. If omitted, it's the current player's faction.
 * `Number` = Number of points to score. If omitted, it's one.
 
-## Remove Closed Path (Mountain Map only)
-`c<Clearing>_<Clearing>->`
-* `Clearing` = The two clearings adjacent to the Closed Path.
+## Closed Path Marker (Mountain Map only)
+`<Lower Clearing>_<Higher Clearing>->`
+* `Lower Clearing` = The lower number of the two clearings adjacent to the Closed Path.
+* `Higher Clearing` = The higher number of the two clearings adjacent to the Closed Path.
 
-## Game Setup (including Draft, if any)
-`<Map Name>, <Deck Name>`  
-`<Suit>1, <Suit>2... <Suit>12` *This records the clearing suits. Can be omitted on the Fall map.*  
-`[Pool: [Faction 1][Faction 2]...]` *Include this line if players will Draft from a limited pool of factions.*  
-`<Player Name>: <Faction>` *Repeat this line once for each player, in order of draft, if relevant.*
-* `Map Name` = `Fall`, `Winter`, `Lake`, or `Mountain`  
-* `Deck Name` = `Standard` or `E&P`  
-
-Record faction setup steps using game notation. Each faction takes a "Setup" turn (in the notation), so the first turn recorded can always be read as the setup.
+## Move VP Token to Faction Board (for Dominance or Coalition)
+`++-><Faction Board>`
+* `Faction Board` = For dominance, it's the current player's faction board. For coalitions, it's the faction board of the player the coalition is with.
 
 # Special Faction Syntax
 
@@ -211,11 +220,11 @@ Example: `#commander->$`
 ### Item Locations
 These are Locations.  
 `<Faction Board>[_<board area>]`
-* `_<board area>` = If omitted, it's the satchel.
+* `_<board area>` = If omitted, it's the Satchel (undamaged).
 
-Examples:
-`%s_e$_d->r` *Refresh an exhausted, damaged sword.*
-`%r+%t+%s$_d->$_s` *Repair three items.*
+Examples:  
+`%s_e$_d->r` *Refresh an exhausted, damaged sword.*  
+`%r+%t+%s$_d->$` *Repair three items.*  
 
 ### An Evening's Rest (repair and refresh all damaged items)
 `$_d->$_s_r`
@@ -253,9 +262,8 @@ This is a Location, on the `Vagabond Faction`'s board (see Relationship Marker).
 * `price type` = If omitted, all prices are set to the new price.
 * `New Price` = 1-4, the new price of the service
 
-### Funds at End of Turn
-Use this notation only at the end of the turn.  
-If this action is omitted, funds are assumed to be at zero.  
+### Funds
+Don't use this to record changes in funds *during* the Riverfolk's turn. Only use this at the end of their turn and when their funds are removed on others' turns. If this action is omitted at the end of the Riverfolk's turn, funds are assumed to be at zero.  
 `$_f-><Number>`
 * `Number` = The number of funds on the Riverfolk's board.
 
@@ -276,12 +284,9 @@ If this action is omitted, funds are assumed to be at zero.
 * `b_m` = Market
 * `0` = Burrow (Clearing Number)
 
-### Ministers
-`#<Minister Name>`
-* `Minister Name` = all lower case, no spaces
-
-#### Swaying Ministers
+### Sway a Minister
 `#<Minister Name>->$`
+* `Minister Name` = all lower case, no spaces
 
 ## Corvid Conspiracy
 
@@ -316,7 +321,7 @@ Edu: C
 //C:t_k->2/w->1+2+3+5+6+7+8+9+10+11+12/b_s->2/b_w->5/b_r->10 // Marquise sets up Keep in the top right corner.
 //O:w->10+11/2w->5/$_->3 // Riverfolk spread out warriors a bit, set all prices to 3.  
 //P:w->4+8+9 // Corvids place into the bottom left corner of the board.  
-//A: // Woodland Alliance setup is included to indicate they're in the game, but is blank because no actions were taken.
+//A:3#->$ // 3 supporters
 
 //C:3w->O$/B#O->C/t->2/Zrabbitpartisans/t2->/b_r->6/++/w->6+10/M#C->/t->2/B#C->/t2->/b_s->3/++/#->C // Buys a Bird card from Riverfolk to Overwork, Recruit, and do two Builds.  
 //O:3#->O/w$->5/2w$->/t_r+w->5/++2/$_h->4 // Fill up their card shop, put out a trade post. Cards get more expensive.  
