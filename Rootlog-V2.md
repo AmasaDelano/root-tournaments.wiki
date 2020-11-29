@@ -170,7 +170,7 @@ Combine pieces, cards, or items with `+` to show simultaneous or immediately seq
 
 ## Move VP Token to Faction Board (for Dominance or Coalition)
 `++-><Faction Board>`
-* `Faction Board` = For dominance, it's the current player's faction board. For coalitions, it's the faction board of the player the coalition is with.
+* `Faction Board` = The faction board your VP token is moving to.
 
 # Special Faction Syntax
 
