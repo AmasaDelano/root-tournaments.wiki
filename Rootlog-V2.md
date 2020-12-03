@@ -1,24 +1,25 @@
 # About
 
-This is a WIP. Current version: V2.2 (updated 29 Nov 2020). Questions and Feedback are greatly appreciated.
-
-Inspired by and heavily drawing on Nevakanezah's original [Rootlog](https://boardgamegeek.com/thread/2543149/article/36304225) notation. Parts of this introduction and other sections are copied from his work there.
+This is a WIP. Current version: V2.3 (updated 3 Dec 2020). Questions and Feedback are greatly appreciated.
 
 "Rootlog" is a unified notation system for tracking turn activity in the board game Root, produced by Leder Games inc.
 
-This system is inspired in part by algebraic notation in Chess.
+This system is inspired in part by algebraic notation in Chess. It's also inspired by and heavily draws on Nevakanezah's original [Rootlog](https://boardgamegeek.com/thread/2543149/article/36304225) notation. Parts of this introduction and other sections are copied from his work there.
 
 To handle different factions having very different moves and abilities, Rootlog eschews recording the names of each faction-specific action, and instead records the movement of game pieces incurred by those actions. This means that readers must employ some intuition to understand what happens and why during each turn.
 
 # Goals
-* To track legal changes to board state.
-* To allow quick recording of actions by hand during a game.
-* To allow easy reading of actions, by both machines and humans.
+
+1. To track legal changes to board state.
+2. To allow quick recording of actions by hand during a game.
+3. To allow easy reading of actions, by both machines and humans.
+
+Future changes will be evaluated based on whether they get Rootlog closer to these goals.
 
 # Improvement Space
 
-* There's still no concise system in place for naming specific cards. Cards must be written out in full when you want to specify them, all lower case with no spaces. (Working on this, WIP.)
 * Not all Draft systems may be included by this notation.
+* Ministers do not yet have abbreviations (for instance, `#duchessofmud` takes a bit long to write).
 
 # General Syntax
 
@@ -28,22 +29,29 @@ To handle different factions having very different moves and abilities, Rootlog 
 * `X` = write as shown (i.e. an actual "X")
 
 ## Separating Actions and Turns
-* In syntax, "current player" means the player who's currently taking their turn.
+* In the syntax on this page, "current player" means the player who's currently taking their turn.
 * `/` or `;` separates actions recorded within the same turn.
-* Use a line break between each Faction's turn. Optionally, add an extra line after each round (when everyone's taken a turn), to make the game more human-readable.
+* Each turn must be on its own line.
+* You may optionally add an empty line after each round (when everyone's taken a turn), to make the game more human-readable.
 * Commentary can be put at the end of a line like this: `// [Commentary]`.
 
 ### Start Turn
-`//<Faction>:`
+`<Faction>:`
+
+This syntax is at the beginning of each line that represents a turn, not on its own line.  
 
 ### End of Game
 `Winner: <Factions...>`
 
 ## Game Setup (including Draft, if any)
-`<Map Name>, <Deck Name>`  
-`<Suit>1, <Suit>2... <Suit>12` *This records the clearing suits. Can be omitted on the Fall map.*  
-`[Pool: [Faction 1][Faction 2]...]` *Include this line if players will Draft from a limited pool of factions.*  
-`<Player Name>: <Faction>` *Repeat this line once for each player, in order of draft, if relevant.*
+
+The following lines must be included at the beginning of the notation, in the order they're shown here.
+
+`Map: <Map Name>`  
+`Deck: <Deck Name>`  
+`[Clearings: <Suit>1, <Suit>2... <Suit>12]` *This records the clearing suits. Omitted only on the Fall map.*  
+`[Pool: <Faction 1>[Faction 2]...]` *Include this line if players will Draft from a limited pool of factions.*  
+`<Faction>: <Player Name>` *Repeat this line once for each player, in order of draft, if relevant.*
 * `Map Name` = `Fall`, `Winter`, `Lake`, or `Mountain`  
 * `Deck Name` = `Standard` or `E&P`  
 
@@ -79,9 +87,9 @@ Record faction setup steps using game notation. Each faction takes a "Setup" tur
 * `letter` = Specifies a certain piece of that type. For example, for the Marquise, `b_s` would be a Sawmill.
 
 ## Cards
-`[Suit]#[card name]`
+`[Suit]#[card name or abbreviation]`
 * `Suit` = Suit of the card. If empty, it's either any suit or unknown. Can be combined and grouped if desired.
-* `card name` = The name of the card, all lower case with no spaces. If omitted, it's assumed it doesn't matter.
+* `card name or abbreviation` = The name of the card (all lower case with no spaces) or the abbreviation of the card listed in the Card Name Abbreviations section below. Card names and abbreviations can be used together within the same game's notation. If omitted, it's assumed it doesn't matter.
 
 ## Item Types
 * `s` = sword
@@ -113,8 +121,9 @@ When used as a Start in Move (below), it specifies which item to move (refreshed
 * `Clearings` = All clearings adjacent to the forest, in order from lowest number to highest number.
 
 ## Faction Boards
+
 `[Faction]$`
-* `Faction` = If omitted, it's the current player's faction. For the Vagabond, represents the satchel (undamaged).
+* `Faction` = If omitted, it's the current player's faction.
 
 ## Player Hands
 `<Faction>`
@@ -124,9 +133,10 @@ When used as a Start in Move (below), it specifies which item to move (refreshed
 A term for reference in other syntax. Includes Clearings, Forests, Faction Boards, Player Hands, Item States, and other locations named under Special Faction Syntax.
 
 ## Battles
-`[Attacker Faction]X<Defender Faction><Clearing>[<Suit>a][<Suit>a]`
+`[Attacker Faction]X<Defender Faction><Clearing>[<Suit>@[<Suit>@]][(<Attacker Roll>,<Defender Roll>)]`
 * `Attacker Faction` = If omitted, it's the current player's faction.
-* `<Suit>a` = An ambush card. First one is defender's, second one is attacker's.
+* `<Suit>@` = An ambush card. First one is defender's, second one is attacker's.
+* `Attacker Roll` and `Defender Roll` = Rolls can be omitted entirely, and are completely aesthetic if included. If you include them, these are the numbers rolled by the Attacker and Defender, not including extra hits. For example, an unfortunate attack on a Woodland Alliance's base might read `(0,3)`.
 
 ## Move
 `[Number]<Piece, Card, or Item>[Start]->[Destination]`
@@ -139,14 +149,39 @@ A term for reference in other syntax. Includes Clearings, Forests, Faction Board
   * For an item, it's the current player's faction board.
 * `Destination` = The Location where they will be moved to. If omitted...
   * For a card, it's the discard pile.
-  * For a piece or item, it's the supply.
+  * For a piece, it's the supply, unless the Law of Root says that it's removed from play, in which case it's removed from play.
+  * For an item, it's removed from play.
 
-## Revealing
+**Move Examples:**  
+`2wD3->5` *Move 2 of the Underground Duchy's warriors from clearing 3 to clearing 5.*  
+`4w10->4` *Move 4 of the current player's warriors from clearing 10 to clearing 4.*  
+`b->3` *Place a building (from the current player's supply) in clearing 3.*  
+`p->12` *Move the current player's pawn to clearing 12.*  
+`At5->` *Remove the Woodland Alliance's token from clearing 5.*  
+`F#domO->C` *The Riverfolk give a Fox Dominance card to the Marquise.*  
+`#V->P` *The Vagabond gives an unspecified card to the Corvids.*  
+`F#C->` *The Marquise discards an Fox card.*  
+`#->C` *The Marquise draws a card from the deck.*  
+`3#A->$` *The Woodland Alliance mobilizes 3 supporters.*  
+`3F#$->` *The Woodland Alliance spends 3 Fox supporters.*  
+`#E->A$` *The Eyrie give the Woodland Alliance one supporter.*  
+`%sO$->V$` *The Riverfolk give a sword to the Vagabond.*
+`%s12->$` *Take a torch from the ruin in clearing 12. The ruin piece is assumed to be removed when the ruin is empty.*  
+`%s->e` *The current player exhausts a sword.*  
+`%fe->` *The current player removes one of their exhausted boots from play.*  
+
+## Reveal
 `[Number][Card][Faction]^[Target Faction]`
 * `Number` = How many cards are revealed. If omitted, it's one.
 * `Card` = The card(s) being revealed. If omitted, it's their whole hand.
 * `Faction` = The faction revealing the card(s) from their hand. If omitted, it's the current player's faction.
 * `Target Faction` = The faction the card is revealed to. If omitted, it's the entire table.
+
+**Reveal Examples:**  
+`^A` *The current player reveals their whole hand to the Woodland Alliance.*  
+`F#^P` *The current player reveals one Fox card to the Corvids.*  
+`2M#^` *The current player reveals two Mouse cards to the whole table.*  
+`V^O` *The Vagabond reveals their whole hand to the Riverfolk.*  
 
 ## Optional Move and Reveal Notations
 These aren't necessary, but you can use them for faster, clearer notation.
@@ -156,7 +191,7 @@ These aren't necessary, but you can use them for faster, clearer notation.
 Shows simultaneous or immediately sequential movement. If Clearing Destinations are combined, that means that the shown number of Pieces went to *each* Clearing.
 
 `<Side>+<Side>+...`  
-* `Side` = The left side or the right side of the `->` or `^` in Move or Reveal.
+* `Side` = The left side or the right side of the `->` or `^` in the Move or Reveal syntax.
 
 **Combining Examples:**  
 `w->3+11` *Place 1 warrior each on clearings 3 and 11.*  
@@ -243,11 +278,16 @@ That is, discard the whole board.
 Example: `#commander->$`
 
 ## Woodland Alliance
+
+The Woodland Alliance's Faction Board is its supporters and officers.
+
 * `b_f` = Fox base
 * `b_r` = Rabbit base
 * `b_m` = Mouse base
 
 ## Vagabond
+
+The Vagabond's Faction Board is its Satchel (undamaged).
 
 ### Board Areas
 These are Locations. When used as a Destination in Move, the item stays on its current board and moves to the new area unchanged.  
@@ -265,13 +305,10 @@ These are Locations.
 
 Examples:  
 `%sde->r` *Refresh an damaged, exhausted sword.*  
-(`%r+%t+%s)d->s` *Repair three items.*  
+`(%r+%t+%s)d->s` *Repair three items.*  
 `%rde->s` *Repair a damaged, exhausted torch.*  
 `%ct->s` *Move coin from track to satchel.*  
 `%rr->d` *Damage an unexhausted torch.*  
-
-### An Evening's Rest (repair and refresh all damaged items)
-`%_d->s+r`
 
 ### Available Quests
 This is a Location.  
@@ -291,6 +328,8 @@ This is a Location, on the `Vagabond Faction`'s board above.
 * `a` = Allied
 
 ## Riverfolk Company
+
+Committed funds are not notated, just the actions those funds allow. The Riverfolk's Faction Board is its Funds or Payments.
 
 * `t_f` = Fox trade post
 * `t_r` = Rabbit trade post
@@ -312,11 +351,16 @@ Don't use this to record changes in funds *during* the Riverfolk's turn. Only us
 * `Number` = The number of funds on the Riverfolk's board.
 
 ## Lizard Cult
+
+When the Lizard Cult's revealed cards return to their hand, it's not notated. When cards are placed in the Lost Souls pile, notate it as though they were discarded (i.e. `#C->`). The Lizard Cult's Faction Board is its acolytes.
+
 * `b_f` = Fox garden
 * `b_r` = Rabbit garden
 * `b_m` = Mouse garden
 
 ### Outcast
+After the Outcast or Hated Outcast is set, all Lost Souls are moved to the discard pile; this is not notated.
+
 #### Set the Outcast Suit.
 `$_o-><Suit>`
 
@@ -324,13 +368,16 @@ Don't use this to record changes in funds *during* the Riverfolk's turn. Only us
 `$_ho-><Suit>`
 
 ## Underground Duchy
+
+When the Underground Duchy's revealed cards return to their hand, it's not notated. The Underground Duchy's Faction Board is its swayed ministers.
+
 * `b_c` = Citadel
 * `b_m` = Market
 * `0` = Burrow (Clearing Number)
 
 ### Sway a Minister
-`#<Minister Name>->$`
-* `Minister Name` = all lower case, no spaces
+`#<minister name>->$`
+* `minister name` = all lower case, no spaces
 
 ## Corvid Conspiracy
 
@@ -346,19 +393,19 @@ Don't use this to record changes in funds *during* the Riverfolk's turn. Only us
 * `Clearing` = The clearing the plot token is in
 Success or failure of the guess is conveyed by the actions that follow (give card or remove token).
 
-### Flip Plot
+### Flip Plot 
 `t<Clearing>^<plot token>`
-* `plot token` = The token the plot is revealed to be
+* `plot token` = The plot token the plot is revealed to be
 
 ### Trick
 `t<Clearing><->t<Clearing>`
 
-# Card Name Abbreviations (Optional, WIP)
+# Card Name Abbreviations (Optional)
 
-See Cards above. These abbreviations are not necessary, but can be used in place of the full card name if desired. This list is a rough draft; suggestions for improvement are encouraged.
+See Cards section above. These abbreviations are not necessary, but can optionally be used in place of the full card name.
 
 ## Both Decks
-* `amb` = Ambush
+* `@` = Ambush
 * `dom` = Dominance
 
 ## Standard Deck
@@ -368,7 +415,7 @@ See Cards above. These abbreviations are not necessary, but can be used in place
 * `command` = Command Warren.
 * `cob` = Cobbler
 * `codeb` = Codebreakers
-* `favorf`, `favorr`, `favorm` = Favor of the Foxes, Rabbits, or Mice
+* `favor` = Favor of the *Suit*s (use `F#favor`—or `ffavor` for crafting—to specify suit)
 * `royal` = Royal Claim
 * `sap` = Sappers
 * `scout` = Scouting Party
@@ -382,7 +429,7 @@ See Cards above. These abbreviations are not necessary, but can be used in place
 * `cplans` = Corvid Planners
 * `emi` = Eyrie Emigre
 * `false` = False Orders
-* `fpart`, `rpart`, `mpart` = Fox, Rabbit, or Mouse Partisans
+* `part` = Partisans (use `F#part`—or `fpart` for crafting—to specify suit)
 * `inform` = Informants
 * `league` = League of Adventurous Mice
 * `engrave` = Master Engravers
@@ -393,24 +440,99 @@ See Cards above. These abbreviations are not necessary, but can be used in place
 * `swap` = Swap Meet
 * `tun` = Tunnels
 
-# Example Turns
+## Quest Cards
+* `errand` = Errand
+* `bandits` = Expel Bandits
+* `bear` = Fend Off a Bear
+* `escort` = Escort
+* `funds` = Fundraising
+* `speech` = Give a Spech
+* `guard` = Guard Duty
+* `logs` = Logistics
+* `shed` = Repair a Shed
 
-```Fall, E&P // The board and deck used.  
+# Common Questions
+
+**Q:** Are card activations (such as Partisans) notated?  
+**A:** No; only changes to game state are notated. Notate the result of the activation, but not the activation itself. For instance, if a card is discarded when activated, notate that it's discarded. Feel free to add commentary (`//`) to include information that isn't notated.
+
+# Examples
+
+## Example Actions
+
+* `#->O` *The Riverfolk draw one card from the deck.*
+* `M#C->` *The Marquise discards one Mouse card. Note: the `C` is **after** the card (`M#`), because it represent the Player's Hand, which is where the card starts before it's discarded.*
+* `F#V->C` *The Vagabond gives one Fox card to the Marquise, for example, when Aiding them.*
+* `#V->C` *The Vagabond gives one unspecified card to the Marquise, for example, in Swap Meet.*
+* `%r->r` *Refresh an undamaged torch.*
+* `%xd->` *Remove an damaged crossbow from play.*
+* `%s12->$` *Take a torch from a ruin. The ruin piece is assumed to be removed when the ruin is empty.*
+* `w->5+6+12` *Recruit one warrior each to clearings 5, 6, and 12.*
+* `(3w+r)1->12` *Move 3 warriors and the raft from clearing 1 to clearing 12.*
+* `(4Lw+2Lb_r)4->` *Remove 4 Lizard warriors and 2 rabbit gardens from clearing 4.*
+
+## Example Sequences
+
+Common sequences of multiple actions in a row.
+
+* `F#C->/F#dom->C` *The Marquise swaps out a Dominance card.*
+* `XA9/At9->/#E->A$/++2` *The Despot-led Eyrie attack and remove a defenseless sympathy token, triggering Outrage.*
+* `%_d->s+r/%t+%c->t` *The Vagabond takes An Evening's Rest, with tea and coins going back to their tracks.*
+* `2R#$->/(2Cw+Cb_s+Dw)3->/++/b_r+w->3/w->$` *The Woodland Alliance revolts in a Rabbit clearing with Marquise and Duchy pieces.*
+* `#sabo$->/#boatE$->` *Activate Saboteurs to discard the Eyrie's Boat Builders.*
+* `#false$->/3Dw8->9/t9^t_b/3Dw9->` *Corvids play False Orders into a bomb. D:*
+
+## Example Turns
+
+```
+Map: Fall
+Deck: E&P
 Pool: CDOPA // Faction pool to draft from.  
-Guerric: A
-Justin: P  
-Billy: O  
-Edu: C
+A: Guerric
+P: Justin
+O: Billy
+C: Edu
 
-//C:t_k->2/w->1+2+3+5+6+7+8+9+10+11+12/b_s->2/b_w->5/b_r->10 // Marquise sets up Keep in the top right corner.
-//O:w->10+11/2w->5/$_->3 // Riverfolk spread out warriors a bit, set all prices to 3.  
-//P:w->4+8+9 // Corvids place into the bottom left corner of the board.  
-//A:3#->$ // 3 supporters
+C:t_k->2/w->1+2+3+5+6+7+8+9+10+11+12/b_s->2/b_w->5/b_r->10 // Marquise sets up Keep in the top right corner.
+O:w->10+11/2w->5/$_->3 // Riverfolk spread out warriors a bit, set all prices to 3.  
+P:w->4+8+9 // Corvids place into the bottom left corner of the board.  
+A:3#->$ // Start with 3 supporters.
 
-//C:3w->O$/B#O->C/t->2/Zrpart/t2->/b_r->6/++/w->6+10/M#C->/t->2/B#C->/t2->/b_s->3/++/#->C // Buys a Bird card from Riverfolk to Overwork, Recruit, and do two Builds.  
-//O:3#->O/w$->5/2w$->/t_r+w->5/++2/$_h->4 // Fill up their card shop, put out a trade post. Cards get more expensive.  
-//P:F#P->/w->1+6+12+8/w1->9/2w9->4/w4->/t->4/#->P // One plot goes out.  
-//A:3w->O$/B#O->A/3B#$->/t->12+11+9/++2/Zmurine/Zh/++2/2#A->$/#->A // Lucky 3 Bird Supporters stack gives them lots of options.
+C:3w->O$/B#O->C/t->2/Zrpart/t2->/b_r->6/++/w->6+10/M#C->/t->2/B#C->/t2->/b_s->3/++/#->C // Buys a Bird card from Riverfolk to Overwork, Recruit, and do two Builds.  
+O:3#->O/w$->5/2w$->/t_r+w->5/++2/$_h->4 // Fill up their card shop, put out a trade post. Cards get more expensive.  
+P:F#P->/w->1+6+12+8/w1->9/2w9->4/w4->/t->4/#->P // One plot goes out.  
+A:3w->O$/B#O->A/3B#$->/t->12+11+9/++2/Zmurine/Zh/++2/2#A->$/#->A // Lucky 3 Bird Supporters stack gives them lots of options.
 ```
 
 *... game was continued ...*
+
+# Credits & Contributors
+
+[Rootlog initial concept](https://boardgamegeek.com/thread/2543149/article/36304225) by Nevakanezah (licensed under [WTFPL](http://www.wtfpl.net/about/))
+
+Quest Card abbreviations by Waterman121.
+
+Special thanks to feedback and testing from:
+* Waterman121
+* Seiyria
+* Kyle Werntz
+
+# Changelog
+
+* Version 2.3 (3 Dec 2020):
+  * Changed ambush symbol to `@`, to make it more noticeable.
+  * Removed `//` from beginning of Start of Turn.
+  * Line breaks are now required between turns.
+  * Changed the Game Setup syntax.
+  * Simplified the `favor` and `part` cards syntax.
+  * Added optional and aesthetic rolled hits syntax to Battle.
+  * Added to and solidified the card abbreviations list, thanks Waterman121.
+  * Added more examples and explanations throughout, and clarified language.
+  * Added Common Questions.
+  * Added Credit and Changelog sections.
+* Version 2.2 (29 Nov 2020):
+  * First version released publicly.
+* Version 2.1:
+  * Internal changes.
+* Version 2.0:
+  * Initial draft.
