@@ -446,7 +446,7 @@ See Cards section above. These abbreviations are not necessary, but can optional
 * `bear` = Fend Off a Bear
 * `escort` = Escort
 * `funds` = Fundraising
-* `speech` = Give a Spech
+* `speech` = Give a Speech
 * `guard` = Guard Duty
 * `logs` = Logistics
 * `shed` = Repair a Shed
