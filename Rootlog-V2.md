@@ -50,7 +50,7 @@ The following lines must be included at the beginning of the notation, in the or
 `Map: <Map Name>`  
 `Deck: <Deck Name>`  
 `[Clearings: <Suit>1, <Suit>2... <Suit>12]` *This records the clearing suits. Omitted only on the Fall map.*  
-`[Pool: <Faction 1>[Faction 2]...]` *Include this line if players will Draft from a limited pool of factions.*  
+`[Pool: <Faction 1>[Faction 2...]]` *Include this line if players will Draft from a limited pool of factions.*  
 `<Faction>: <Player Name>` *Repeat this line once for each player, in order of draft, if relevant.*
 * `Map Name` = `Fall`, `Winter`, `Lake`, or `Mountain`  
 * `Deck Name` = `Standard` or `E&P`  
@@ -165,7 +165,7 @@ A term for reference in other syntax. Includes Clearings, Forests, Faction Board
 `3#A->$` *The Woodland Alliance mobilizes 3 supporters.*  
 `3F#$->` *The Woodland Alliance spends 3 Fox supporters.*  
 `#E->A$` *The Eyrie give the Woodland Alliance one supporter.*  
-`%sO$->V$` *The Riverfolk give a sword to the Vagabond.*
+`%sO$->V$` *The Riverfolk give a sword to the Vagabond.*  
 `%s12->$` *Take a torch from the ruin in clearing 12. The ruin piece is assumed to be removed when the ruin is empty.*  
 `%s->e` *The current player exhausts a sword.*  
 `%fe->` *The current player removes one of their exhausted boots from play.*  
@@ -344,6 +344,8 @@ Committed funds are not notated, just the actions those funds allow. The Riverfo
 `$_[price type]-><New Price>`
 * `price type` = If omitted, all prices are set to the new price.
 * `New Price` = 1-4, the new price of the service
+
+If this is omitted from the Riverfolk's turn, prices stay the same.
 
 ### Funds
 Don't use this to record changes in funds *during* the Riverfolk's turn. Only use this at the end of their turn and when their funds are removed on others' turns. If this action is omitted at the end of the Riverfolk's turn, funds are assumed to be at zero.  
