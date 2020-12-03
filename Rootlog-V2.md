@@ -153,7 +153,7 @@ A term for reference in other syntax. Includes Clearings, Forests, Faction Board
   * For an item, it's removed from play.
 
 **Move Examples:**  
-`2wD3->5` *Move 2 of the Underground Duchy's warriors from clearing 3 to clearing 5.*  
+`2Dw3->5` *Move 2 of the Underground Duchy's warriors from clearing 3 to clearing 5.*  
 `4w10->4` *Move 4 of the current player's warriors from clearing 10 to clearing 4.*  
 `b->3` *Place a building (from the current player's supply) in clearing 3.*  
 `p->12` *Move the current player's pawn to clearing 12.*  
