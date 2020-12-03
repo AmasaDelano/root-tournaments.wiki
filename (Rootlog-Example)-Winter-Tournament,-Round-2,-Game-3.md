@@ -45,7 +45,7 @@ A:2R#$->/t->7/++/2#A->$/w2->7/2w->2/2#->A
 
 L:$_ho->F/B#^/w->$/F#^/b_f->12/F#L->/++2/2R#^/2w->7/3#->L/#L-> // Uncertain how many cards were discarded at the end, if any.
 C:t->5+4+11/Z%b/++/3w7->11/(3w+r)11->1/#->C/XE1/Ew1->/t5+2t11->/b_s->1/++3/B#C->/XE1/(Ew+Eb)1->/++/2#->C // Bird spend is assumed to have happened off-screen.
-E:M#E->$_x+$_m/Zcplans/2w->9/w->12/w12->9/4w9->1/(4w+r)1->11/#->E/XC11Ma/(2w+2Cw)11->/R#C->/2Cw->4/XC11/(w+Cw+Cb_s)11->/++2/b->11/++3/2#->E
+E:M#E->$_x+$_m/Zcplans/2w->9/w->12/w12->9/4w9->1/(4w+r)1->11/#->E/XC11M@/(2w+2Cw)11->/R#C->/2Cw->4/XC11/(w+Cw+Cb_s)11->/++2/b->11/++3/2#->E
 A:(R+B)#$->/4Lw7->/r_b+w->7/w->$/M#$->/t->11/++/w7->6/w2->8/w6+w8->/t->6+8/++3/3#->A
 
 L:$_o->R/2w$->/w3->9/XE9/Eb9->/++/B#^/w->$/R#^/w->9/(F+M)#L->/++4/F#^/w->5/3#->L/#L->
@@ -55,7 +55,7 @@ A:4#A->$/w7->6/w2->10/w->2+7/3#->A // Intentionally skipped Birdsong again.
 
 L:$_o->M/B#dom->/M#dom->L/(M+F)#L->/++4/R#^/b_r->9/F#^/w->5/B#^/w->$/Z%b/++/3#->L
 C:t->4/2t->1/#sabo$->/#cplansE$->/4w7->11/3w4->5/XE5/XE11/2Ew11->/2#->C
-E:F#E->$_r/B#E->$_x/Z%f/++/Zleague/2w->5/3w->3/4w5->1/%f->e/XC1/(w+3Cw)1->/M#C->/3Cw->4/w1->5/w3->8/#->A$/XC1/(Ct+2Cb_s)1->/++4/XC1/2Ct1->/++3/XA8Ba/w8->/XL11/b->1/++4
+E:F#E->$_r/B#E->$_x/Z%f/++/Zleague/2w->5/3w->3/4w5->1/%f->e/XC1/(w+3Cw)1->/M#C->/3Cw->4/w1->5/w3->8/#->A$/XC1/(Ct+2Cb_s)1->/++4/XC1/2Ct1->/++3/XA8B@/w8->/XL11/b->1/++4
 
 Winner: E // "Look at this decreeee!"
 ```
