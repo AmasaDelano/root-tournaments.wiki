@@ -48,15 +48,15 @@ C:t->6+11+12/Zprop/B#C->/(w+r)12->11/#->C/4w11->5/F#C->/Ew5->/w->5/XE5/(w+Ew)5->
 V:2%f+%s+%h+%x->r/p->8/%f+%s->e/2R#V->E/$_E->2/%f->e/p->10/Z%b/++/%b->t/%x->e/Cw10->/$_C->h/M#C->/w->2/#->V
 E:(R+B)#E->$_r/Zswap/2w->8/3w8->10/XC10/2Cw10->/++4/2#->E/#E-> // They draw 2 but should draw 3, I think.
 
-G:p->9/%f->e/p->3/%h+%r->e/F#Q->$/2%h->e/2#G->C/$_C->2/++2/B#G->/B#dom->G/B#domG->$/++->C/XE9Fa/%r+%h->d/Ew9->/%f->d/#->G
-C:t->6+10+11/2B#C->/R#C->/Ew4->/w->4/3w5->4/3w2->8/XE4/(2Ew+Eb+2w)4->/++/R#C->/2w->2/XC8Ba/(3w+Ew)8->/2w7->2/3w2->8/XE8/(Ew+Eb)8->/++/2#->C
+G:p->9/%f->e/p->3/%h+%r->e/F#Q->$/2%h->e/2#G->C/$_C->2/++2/B#G->/B#dom->G/B#domG->$/++->C/XE9F@/%r+%h->d/Ew9->/%f->d/#->G
+C:t->6+10+11/2B#C->/R#C->/Ew4->/w->4/3w5->4/3w2->8/XE4/(2Ew+Eb+2w)4->/++/R#C->/2w->2/XC8B@/(3w+Ew)8->/2w7->2/3w2->8/XE8/(Ew+Eb)8->/++/2#->C
 V:2%f+%s+%h+%x->r/p->7/%s->e/XC7/b_r7->/%h->e/Zsabo/2%f->e/p->11/%x->e/Cw11->/R#C->/Cw->2/#->V
 E:#C->E/#E->C/M#E->$_r/w->3+9/$_->/--3/++3/#charismatic->$/2#->E
 
 G:%f+3%h+%r->r/%h->e/%fd->s/%f->e/p->8/%h+%s+%tt->s+e/3#G->C/$_C->a/#->G
 C:t->6+10+11/Z%f/++/B#C->/3t11->/b_w->2/++3/2w6->2/4w2->5/2t10->/b_r->5/++2/3t6->/b_s->5/++3/2#->C // Used tunnels to spend the wood for the recruiter.
 V:2%f+%s+%x+%r->r/p->5/%r->e/%s5->$/%x->e/Cw5->/%s->e/XC5/2Cw5->/F#C->/2Cw->2/%s->e/(Cw+Cb_s)5->/%f->d/#->V // Forgot to use Saboteurs.
-E:#V->E/#E->V/B#E->$_m/F#E->$_x/w->1/3w1->5/XE10BaMa/(w+Cw+Cb_w)10->/++/XE5/Cb_r5->/++/++3/2#->E
+E:#V->E/#E->V/B#E->$_m/F#E->$_x/w->1/3w1->5/XE10B@M@/(w+Cw+Cb_w)10->/++/XE5/Cb_r5->/++/++3/2#->E
 
 G:%_->r/%ts->t/%h->e/%rd->s/%r+%tt->s+e/R#Q->$/2#->G/%h->e/#V->C/%fC$->$/2%f->e/p->10/%s->e/XE10/Ew10->/%s->d/#->G
 C:t->10+11/Z%c/++3/F#domC->/Ew1->/w->1/XE1/++/t10+t11->/b_s->10/++3
