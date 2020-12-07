@@ -1,6 +1,6 @@
 # About
 
-This is a WIP. Current version: V2.4 (updated 6 Dec 2020). Questions and Feedback are greatly appreciated.
+This is a WIP. Current version: V2.4 (updated 7 Dec 2020). Questions and Feedback are greatly appreciated.
 
 "Rootlog" is a unified notation system for tracking turn activity in the board game Root, produced by Leder Games inc.
 
@@ -91,6 +91,14 @@ Record faction setup steps using game notation. Each faction takes a "Setup" tur
 * `Suit` = Suit of the card. If empty, it's either any suit or unknown. Suits can be combined and grouped if desired (see section and examples below).
 * `card name or abbreviation` = The name of the card (all lower case with no spaces) or the abbreviation of the card listed in the Card Name Abbreviations section below. Card names and abbreviations can both be used within the same game's notation. If omitted, it's assumed it doesn't matter.
 
+**Card Examples:**  
+`F#` *One Fox card.*  
+`2R#` *Two Rabbit cards.*  
+`#sappers` *The Sappers card.*  
+`#sap` *Also the Sappers card.*  
+`(2F+M)#` *Two Fox cards and one Mouse card.*  
+`R#favor` *Favor of the Rabbits*  
+
 ## Item Types
 * `s` = sword
 * `b` = bag
@@ -170,6 +178,15 @@ A term for reference in other syntax. Includes Clearings, Forests, Faction Board
 `%s12->$` *Take a torch from the ruin in clearing 12. The ruin piece is assumed to be removed when the ruin is empty.*  
 `%s->e` *The current player exhausts a sword.*  
 `%fe->` *The current player removes one of their exhausted boots from play.*  
+
+### Discard Pile Start Location
+`*` *The Discard Pile, when it's drawn from.*
+
+Can only be used as a Start Location in Move.
+
+**Examples:**  
+`F#@*->P` *Use Informants to draw an Ambush from the Discard Pile.*  
+`M#favor*->V` *The Tinker uses Day Labor to draw Favor of the Mice from the Discard Pile.*  
 
 ## Reveal
 `[Number][Card][Faction]^[Target Faction]`
@@ -492,6 +509,7 @@ Common sequences of multiple actions in a row.
 * `%_d->s+r/%t+%c->t` *The Vagabond takes An Evening's Rest, with tea and coins going back to their tracks.*
 * `2R#$->/(2Cw+Cb_s+Dw)3->/++/b_r+w->3/w->$` *The Woodland Alliance revolts in a Rabbit clearing with Marquise and Duchy pieces.*
 * `#sabo$->/#boatE$->` *Activate Saboteurs to discard the Eyrie's Boat Builders.*
+* `#^P/?Pt3^t_e/#C->P` *The Marquise guesses the Corvids' plot (incorrectly, oh well) using Exposure.*
 * `XC9/R#C->/2Cw9->2/(2w+Cb_s)9->/++` *The Marquise uses Field Hospitals after being attacked.*
 * `#false$->/3Dw8->9/t9^t_b/3Dw9->` *Corvids play False Orders into a bomb. D:*
 
@@ -527,14 +545,15 @@ Quest Card abbreviations by Waterman121.
 
 Special thanks to feedback and testing from:
 * Waterman121
+* starlite
 * Seiyria
 * Kyle Werntz
-* starlite
 
 # Changelog
 
-* Version 2.4 (6 Dec 2020):
+* Version 2.4 (7 Dec 2020):
   * Added Field Hospitals spec, to work with Coffin Makers.
+  * Added Discard Pile Start Location, thanks starlite
   * Added more examples and clarifications throughout.
 * Version 2.3 (3 Dec 2020):
   * Changed ambush symbol to `@`, to make it more noticeable.
