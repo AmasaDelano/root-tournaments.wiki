@@ -4,7 +4,7 @@ https://www.youtube.com/watch?v=qnlj1_JK2M8
 
 ## Commentary
 
-This game turns into a 2v2, with two Vagabonds forming two coalitions. Which team will come out on top? Updated for Rootlog V2.3.
+This game turns into a 2v2, with two Vagabonds forming two coalitions. Which team will come out on top? Updated for Rootlog V2.4.
 
 ## The Game
 
@@ -40,22 +40,22 @@ E:F#E->$_r/B#E->$_x/Z%h/++/w->1+3+12/2w3->8/2w1->5/XG12/(%t+%f+%s)G$->d/b->5+8/+
 
 G:%f+%h+%r+%b->r/%h->e/F#G->E/%hE$->$/$_E->1/++/%h->e/%r->e/%h12->$/++/%h->e/%bd->t/#->G
 C:t->10+11+6/Z%b/++/M#C->/t->10/2t10->/b_w->6/++2/t11+t6->/b_r->7/++2/2#->C
-V:%t+%b+%r->r/%t->t/p->9/%h->e/Z%x/++/%f->e/p->3/%r+%x->e/M#Q->$/++/M#domV->$/++->E/#->V
+V:%t+%b+%r->r/%t->t/p->9/%h->e/Z%x/++/%f->e/p->3/%r+%x->e/M#Q->$/++/M#domV->$/++->E$/#->V
 E:2F#E->$_r/w->8/4w->5/3w5->4/XG3/%_->d/b->4/$_->/--5/#commander->$/++5/3#->E
 
-G:p->1_9_12/$_d->s+r/#->G
+G:p->1_9_12/%_d->s+r/#->G
 C:t->6+11+12/Zprop/B#C->/(w+r)12->11/#->C/4w11->5/F#C->/Ew5->/w->5/XE5/(w+Ew)5->/XE5/(Ew+Eb+w)5->/++/w->7+11+12/2#->C
-V:2%f+%s+%h+%x->r/p->8/%f+%s->e/2R#V->E/$_E->2/%f->e/p->10/Z%b/++/%b->t/%x->e/Cw10->/$_C->h/M#C->/w->2/#->V
+V:2%f+%s+%h+%x->r/p->8/%f+%s->e/2R#V->E/$_E->2/%f->e/p->10/Z%b/++/%b->t/%x->e/M#C->/Cw10->2/$_C->h/w->2/#->V
 E:(R+B)#E->$_r/Zswap/2w->8/3w8->10/XC10/2Cw10->/++4/2#->E/#E-> // They draw 2 but should draw 3, I think.
 
-G:p->9/%f->e/p->3/%h+%r->e/F#Q->$/2%h->e/2#G->C/$_C->2/++2/B#G->/B#dom->G/B#domG->$/++->C/XE9F@/%r+%h->d/Ew9->/%f->d/#->G
-C:t->6+10+11/2B#C->/R#C->/Ew4->/w->4/3w5->4/3w2->8/XE4/(2Ew+Eb+2w)4->/++/R#C->/2w->2/XC8B@/(3w+Ew)8->/2w7->2/3w2->8/XE8/(Ew+Eb)8->/++/2#->C
-V:2%f+%s+%h+%x->r/p->7/%s->e/XC7/b_r7->/%h->e/Zsabo/2%f->e/p->11/%x->e/Cw11->/R#C->/Cw->2/#->V
+G:p->9/%f->e/p->3/%h+%r->e/F#Q->$/2%h->e/2#G->C/$_C->2/++2/B#G->/B#dom->G/B#domG->$/++->C$/XE9F@/%r+%h->d/Ew9->/%f->d/#->G
+C:t->6+10+11/2B#C->/R#C->/Ew4->/w->4/3w5->4/3w2->8/XE4/R#C->/2w4->2/(2Ew+Eb)4->/++/XC8B@/(3w+Ew)8->/2w7->2/3w2->8/XE8/(Ew+Eb)8->/++/2#->C
+V:2%f+%s+%h+%x->r/p->7/%s->e/XC7/b_r7->/%h->e/Zsabo/2%f->e/p->11/%x->e/R#C->/Cw11->2/#->V
 E:#C->E/#E->C/M#E->$_r/w->3+9/$_->/--3/++3/#charismatic->$/2#->E
 
 G:%f+3%h+%r->r/%h->e/%fd->s/%f->e/p->8/%h+%s+%tt->s+e/3#G->C/$_C->a/#->G
 C:t->6+10+11/Z%f/++/B#C->/3t11->/b_w->2/++3/2w6->2/4w2->5/2t10->/b_r->5/++2/3t6->/b_s->5/++3/2#->C // Used tunnels to spend the wood for the recruiter.
-V:2%f+%s+%x+%r->r/p->5/%r->e/%s5->$/%x->e/Cw5->/%s->e/XC5/2Cw5->/F#C->/2Cw->2/%s->e/(Cw+Cb_s)5->/%f->d/#->V // Forgot to use Saboteurs.
+V:2%f+%s+%x+%r->r/p->5/%r->e/%s5->$/%x->e/Cw5->/%s->e/XC5/F#C->/2Cw5->2/%s->e/(Cw+Cb_s)5->/%f->d/#->V // Forgot to use Saboteurs.
 E:#V->E/#E->V/B#E->$_m/F#E->$_x/w->1/3w1->5/XE10B@M@/(w+Cw+Cb_w)10->/++/XE5/Cb_r5->/++/++3/2#->E
 
 G:%_->r/%ts->t/%h->e/%rd->s/%r+%tt->s+e/R#Q->$/2#->G/%h->e/#V->C/%fC$->$/2%f->e/p->10/%s->e/XE10/Ew10->/%s->d/#->G
