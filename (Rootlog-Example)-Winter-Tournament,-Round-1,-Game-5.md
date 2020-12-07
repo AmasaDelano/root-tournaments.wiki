@@ -4,7 +4,7 @@ https://www.youtube.com/watch?v=oT320_naT0A
 
 ## Commentary
 
-When the Eyrie take a significant mid-game lead, the rest of the table has to band together to figure out how to stop them. Updated for Rootlog V2.3.
+When the Eyrie take a significant mid-game lead, the rest of the table has to band together to figure out how to stop them. Updated for Rootlog V2.4.
 
 ## The Game
 
