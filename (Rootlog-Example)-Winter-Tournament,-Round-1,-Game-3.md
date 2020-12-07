@@ -38,7 +38,7 @@ C:t->1/Zbank/t1->/b_s->12/++/2w->9/XG1/w1->/G$_C->h/(%s+%b)G$->d/#->C
 G:%r+%b+%h->r/p->9/R#domG->/8_9->/++/%h->e/%sd->s/%r->e/F#foxfolksteel->G/#->G
 V:%f+%r+%h->r/p->9/%h->e/Zarmor/%f->e/M#domV->/11_12->/++/%r->e/%f12->$/#->V
 
-D:3w->0/3w0->19/3w10->12/XV12/(2%f+%r+%h)V$->d/XC12/(2Cw+Cb_s+w)12->/++/F#D->/3_7->/++/3#^/#banker->$/++2/#->D/++ // Sway happened offscreen, not sure which cards were revealed.
+D:3w->0/3w0->10/3w10->12/XV12/(2%f+%r+%h)V$->d/XC12/(2Cw+Cb_s+w)12->/++/F#D->/3_7->/++/3#^/#banker->$/++2/#->D/++ // Sway happened offscreen, not sure which cards were revealed.
 C:#->C+V/t->1/t1->/b_s->9/++/2w->9/XD9/B#C->/XD9/Dw9->/#->C
 G:%h+%r->r/p->10/%r->e/%h10->$/++/Z%s/++2/%s->e/(Dw+Dt)10->/$_D->h/++2/%r->d/#->G
 V:p->10_11_12/%_d->s+r/2#->V
