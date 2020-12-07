@@ -1,6 +1,6 @@
 # About
 
-This is a WIP. Current version: V2.3 (updated 3 Dec 2020). Questions and Feedback are greatly appreciated.
+This is a WIP. Current version: V2.4 (updated 6 Dec 2020). Questions and Feedback are greatly appreciated.
 
 "Rootlog" is a unified notation system for tracking turn activity in the board game Root, produced by Leder Games inc.
 
@@ -88,8 +88,8 @@ Record faction setup steps using game notation. Each faction takes a "Setup" tur
 
 ## Cards
 `[Suit]#[card name or abbreviation]`
-* `Suit` = Suit of the card. If empty, it's either any suit or unknown. Can be combined and grouped if desired.
-* `card name or abbreviation` = The name of the card (all lower case with no spaces) or the abbreviation of the card listed in the Card Name Abbreviations section below. Card names and abbreviations can be used together within the same game's notation. If omitted, it's assumed it doesn't matter.
+* `Suit` = Suit of the card. If empty, it's either any suit or unknown. Suits can be combined and grouped if desired (see section and examples below).
+* `card name or abbreviation` = The name of the card (all lower case with no spaces) or the abbreviation of the card listed in the Card Name Abbreviations section below. Card names and abbreviations can both be used within the same game's notation. If omitted, it's assumed it doesn't matter.
 
 ## Item Types
 * `s` = sword
@@ -136,7 +136,7 @@ A term for reference in other syntax. Includes Clearings, Forests, Faction Board
 `[Attacker Faction]X<Defender Faction><Clearing>[<Suit>@[<Suit>@]][(<Attacker Roll>,<Defender Roll>)]`
 * `Attacker Faction` = If omitted, it's the current player's faction.
 * `<Suit>@` = An ambush card. First one is defender's, second one is attacker's.
-* `Attacker Roll` and `Defender Roll` = Rolls can be omitted entirely, and are completely aesthetic if included. If you include them, these are the numbers rolled by the Attacker and Defender, not including extra hits. For example, an unfortunate attack on a Woodland Alliance's base might read `(0,3)`.
+* `Attacker Roll` and `Defender Roll` = Rolls can always be omitted entirely, and are completely aesthetic if included. If you include them, these are the numbers rolled by the Attacker and Defender, not including extra hits. For example, an unfortunate attack on a Woodland Alliance's base might read `(0,3)`.
 
 ## Move
 `[Number]<Piece, Card, or Item>[Start]->[Destination]`
@@ -157,9 +157,10 @@ A term for reference in other syntax. Includes Clearings, Forests, Faction Board
 `4w10->4` *Move 4 of the current player's warriors from clearing 10 to clearing 4.*  
 `b->3` *Place a building (from the current player's supply) in clearing 3.*  
 `p->12` *Move the current player's pawn to clearing 12.*  
-`At5->` *Remove the Woodland Alliance's token from clearing 5.*  
+`At5->` *Remove the Woodland Alliance's sympathy token from clearing 5.*  
 `F#domO->C` *The Riverfolk give a Fox Dominance card to the Marquise.*  
-`#V->P` *The Vagabond gives an unspecified card to the Corvids.*  
+`M#E->P` *The Eyrie give a Mouse card to the Corvids.*  
+`#V->C` *The Vagabond gives an unspecified card to the Marquise.*  
 `F#C->` *The Marquise discards an Fox card.*  
 `#->C` *The Marquise draws a card from the deck.*  
 `3#A->$` *The Woodland Alliance mobilizes 3 supporters.*  
@@ -202,27 +203,26 @@ Shows simultaneous or immediately sequential movement. If Clearing Destinations 
 
 ### Group Combined Pieces, Cards, or Items in Notation
 
-Group combined things together to make them easier to keep track of, both when writing and reading.
+Group combined things together to make them easier to track, both when writing and reading.
 
-`([Number]<Piece>+[Number]<Piece>+...)<Clearing>`  
+`([Number]<Piece>+[Number]<Piece>+...)`  
 * `Number` = Number of pieces. If omitted, it's one.
 * `Piece` = Pieces in the clearing.
-* `Clearing` = The clearing all listed pieces are in.
 
-`([Number]<Card>+[Number]<Card>+...)<Player Hand or Faction Board>`  
+`([Number]<Card>+[Number]<Card>+...)`  
+`([Number]<Suit>+[Number]<Suit>+...)#`  
 * `Number` = Number of cards. If omitted, it's one.
 * `Card` = Cards in the player's hand or faction board.
-* `Player Hand` or `Faction Board` = The location all listed cards are in.
 
-`([Number]<Item>+[Number]<Item>+...)<Faction Board>`  
+`([Number]<Item>+[Number]<Item>+...)`  
 * `Number` = Number of items. If omitted, it's one.
 * `Item` = Items on the player's faction board.
-* `Faction Board` = The faction board the listed items are on.
 
 **Grouping Examples:**  
 `(w+2Cw+Cb_s)3->` *Remove one of your warriors, 2 Marquise warriors, and 1 sawmill from Clearing 3.*  
-`(2R+B)#A$->` *Discard 2 Rabbit cards and 1 Bird card from the Woodland Alliance's faction board.*  
-`(2%c+%h)$V->d` *Damage 2 coins and a hammer on the Vagabond's board.*
+`(2R+B)#A$->` *Discard 2 Rabbit cards and 1 Bird card from the Woodland Alliance's supporters.*  
+`(M+2F)#^` *Reveal a Mouse card and 2 Fox cards from the current player's hand to the whole table.*  
+`(2%c+%h)V$->d` *Damage 2 coins and a hammer on the Vagabond's board.*
 
 ## Craft
 `Z<Item>`  
@@ -247,6 +247,8 @@ Group combined things together to make them easier to keep track of, both when w
 # Special Faction Syntax
 
 ## Marquise de Cat
+
+When notating Field Hospitals, notate that the warriors moved from the clearing they were removed from into the keep's clearing. Don't remove them to the supply.
 
 * `b_s` = Sawmill
 * `b_w` = Workshop
@@ -396,11 +398,15 @@ When the Underground Duchy's revealed cards return to their hand, it's not notat
 Success or failure of the guess is conveyed by the actions that follow (give card or remove token).
 
 ### Flip Plot 
-`t<Clearing>^<plot token>`
+`[P]t<Clearing>^<plot token>`
+* `P` = Omitted when the Corvid Conspiracy is the current player
+* `Clearing` = The clearing the plot token is in
 * `plot token` = The plot token the plot is revealed to be
 
 ### Trick
 `t<Clearing><->t<Clearing>`
+
+Note: The `<->` in the middle of this action is written as is, for example, `t12<->t4` means that the plots on clearings 4 and 12 switch places.
 
 # Card Name Abbreviations (Optional)
 
@@ -458,6 +464,9 @@ See Cards section above. These abbreviations are not necessary, but can optional
 **Q:** Are card activations (such as Partisans) notated?  
 **A:** No; only changes to game state are notated. Notate the result of the activation, but not the activation itself. For instance, if a card is discarded when activated, notate that it's discarded. Feel free to add commentary (`//`) to include information that isn't notated.
 
+**Q:** Why does `B#C->` mean that the Marquise discards a Bird card? Why can't I write `CB#->`?  
+**A:** In the correct syntax (`B#C->`), `C` is a Location: the Marquise's Player Hand. The card starts in the Marquise's hand and moves to the discard pile. In `CB#->`, the `C` means nothing (since cards aren't faction pieces), and the Bird card moves from the draw pile to the discard pile, which is nonsense.
+
 # Examples
 
 ## Example Actions
@@ -472,6 +481,7 @@ See Cards section above. These abbreviations are not necessary, but can optional
 * `w->5+6+12` *Recruit one warrior each to clearings 5, 6, and 12.*
 * `(3w+r)1->12` *Move 3 warriors and the raft from clearing 1 to clearing 12.*
 * `(4Lw+2Lb_r)4->` *Remove 4 Lizard warriors and 2 rabbit gardens from clearing 4.*
+* `%_d->s+r` *The Vagabond takes An Evening's Rest, repairing and refreshing all damaged items.*
 
 ## Example Sequences
 
@@ -482,6 +492,7 @@ Common sequences of multiple actions in a row.
 * `%_d->s+r/%t+%c->t` *The Vagabond takes An Evening's Rest, with tea and coins going back to their tracks.*
 * `2R#$->/(2Cw+Cb_s+Dw)3->/++/b_r+w->3/w->$` *The Woodland Alliance revolts in a Rabbit clearing with Marquise and Duchy pieces.*
 * `#sabo$->/#boatE$->` *Activate Saboteurs to discard the Eyrie's Boat Builders.*
+* `XC9/R#C->/2Cw9->2/(2w+Cb_s)9->/++` *The Marquise uses Field Hospitals after being attacked.*
 * `#false$->/3Dw8->9/t9^t_b/3Dw9->` *Corvids play False Orders into a bomb. D:*
 
 ## Example Turns
@@ -518,9 +529,13 @@ Special thanks to feedback and testing from:
 * Waterman121
 * Seiyria
 * Kyle Werntz
+* starlite
 
 # Changelog
 
+* Version 2.4 (6 Dec 2020):
+  * Added Field Hospitals spec, to work with Coffin Makers.
+  * Added more examples and clarifications throughout.
 * Version 2.3 (3 Dec 2020):
   * Changed ambush symbol to `@`, to make it more noticeable.
   * Removed `//` from beginning of Start of Turn.
