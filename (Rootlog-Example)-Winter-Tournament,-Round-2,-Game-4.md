@@ -4,7 +4,7 @@ https://www.twitch.tv/videos/814521286
 
 ## Commentary
 
-Updated for Rootlog V2.3.
+Updated for Rootlog V2.4.
 
 ## The Game
 
@@ -43,7 +43,7 @@ P:Z%s/++2/R#P->/w->5+3+4+10/t4<->t12/w1->5/w5->/t->5/2#->P/#P->
 A:(2R+F+B)#$->/t->6+3/++3/Zengrave/Z%f/++2/#A->$/w9->4/w4->/t->4/++2/2#->A
 
 C:t->2+3+11/5w10->1/5w1->9/^A/#->A$/t3+t11+t2->/b_r->9/++3/w->2+6+9+10/2#->C
-O:XA6/At6->/#->A$/++/XA11/At11->/#->A$/++/XA12/At12->/#->A$/++/4w5->10/XC10/(2w+2Cw)10->/R#C->/2Cw->2/XC10/Cb_r10->/++/#->O/R#O->/Pw5->/w->5/XP5/Pt5^t_r/Pw->1/(w+Pt_r)5->/++/#->O
+O:XA6/At6->/#->A$/++/XA11/At11->/#->A$/++/XA12/At12->/#->A$/++/4w5->10/XC10/R#C->/2Cw10->2/2w10->/XC10/Cb_r10->/++/#->O/R#O->/Pw5->/w->5/XP5/Pt5^t_r/Pw->1/(w+Pt_r)5->/++/#->O
 P:Zfalse/#false$->/2Aw9->4/w3->/t->3/4w8->7/2w7->/t->7/t12<->t4 // Exerted.
 A:4F#$->/t->12+6/++3/Z%t/++3/B#A->/w->$/2w4->8/XP8B@/2w8->/w->9/2#->A
 
